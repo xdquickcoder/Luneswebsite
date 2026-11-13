@@ -299,3 +299,24 @@ html[data-theme="dark"] .big-moon:after {
 html[data-theme="dark"] .big-moon span {
   background: #171321;
 }
+
+
+/* Tiny hand-doodled crescent tucked into each stream card */
+.stream-card::before {
+  content: "☾";
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  z-index: 1;
+  color: #b987a8;
+  font-family: 'Caveat', cursive;
+  font-size: 34px;
+  line-height: 1;
+  opacity: .82;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+.stream-card:nth-child(2)::before { transform: rotate(12deg); color: #ad91b6; }
+.stream-card:nth-child(3)::before { transform: rotate(-8deg); color: #c18ba7; }
+.stream-card:nth-child(4)::before { transform: rotate(17deg); color: #9b8bb8; }
+html[data-theme="dark"] .stream-card::before { color: #d4acd9; }
