@@ -11,6 +11,7 @@ create table if not exists public.lune_submissions (
   constraint fanart_needs_image check (kind <> 'fanart' or image_url is not null)
 );
 alter table public.lune_submissions enable row level security;
+alter table public.lune_submissions alter column approved set default true;
 -- Keep this setup script safe to re-run while iterating on the project.
 drop policy if exists "Visitors can read approved posts" on public.lune_submissions;
 drop policy if exists "Visitors can submit pending posts" on public.lune_submissions;
