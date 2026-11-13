@@ -223,3 +223,79 @@ html[data-theme="dark"] .footer>p{color:#c4aecb}
   vertical-align: -0.08em;
   white-space: nowrap;
 }
+
+
+/* Hand-doodled moon: flat paper, wonky ink outline, and sketched craters */
+.big-moon {
+  background-color: #e9d9ec;
+  background-image:
+    radial-gradient(circle, #b99fbe 0 1px, transparent 1.6px),
+    radial-gradient(circle, #c7aec8 0 1px, transparent 1.6px);
+  background-size: 29px 31px, 41px 37px;
+  background-position: 8px 12px, 19px 4px;
+  border: 2px solid #8d7295;
+  border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
+  box-shadow: 5px 7px 0 #bca4bd88, 0 0 0 6px #fffaf477;
+  overflow: hidden;
+}
+.big-moon:before,
+.big-moon:after {
+  background: transparent;
+  border: 2px solid #b18eaf;
+  box-shadow: inset 3px 3px 0 #b18eaf33;
+}
+.big-moon:before {
+  width: 48px;
+  height: 43px;
+  top: 54px;
+  left: 48px;
+  border-radius: 48% 52% 57% 43%;
+}
+.big-moon:after {
+  width: 27px;
+  height: 25px;
+  bottom: 55px;
+  right: 56px;
+  border-radius: 43% 57% 48% 52%;
+}
+.big-moon span {
+  background: #51435f;
+  border-radius: 49% 51% 47% 53%;
+  opacity: .96;
+}
+.big-moon:hover {
+  transform: scale(1.025) rotate(-2deg);
+}
+.orbit,
+.orbit-b {
+  border-style: dashed;
+  border-width: 1px;
+}
+.moon-tag {
+  font-family: 'Nunito', sans-serif;
+  letter-spacing: .08em;
+}
+.moon-tag small {
+  font-family: 'Caveat', cursive;
+  font-style: normal;
+}
+.moon-stamp {
+  border-style: dashed;
+  font-family: 'Nunito', sans-serif;
+}
+html[data-theme="dark"] .big-moon {
+  background-color: #bda9c9;
+  background-image:
+    radial-gradient(circle, #80688f 0 1px, transparent 1.6px),
+    radial-gradient(circle, #927a9e 0 1px, transparent 1.6px);
+  border-color: #c9afd3;
+  box-shadow: 5px 7px 0 #09071199, 0 0 0 6px #30243b77;
+}
+html[data-theme="dark"] .big-moon:before,
+html[data-theme="dark"] .big-moon:after {
+  border-color: #80688f;
+  box-shadow: inset 3px 3px 0 #59476366;
+}
+html[data-theme="dark"] .big-moon span {
+  background: #171321;
+}
