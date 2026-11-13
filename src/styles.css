@@ -206,3 +206,20 @@ html[data-theme="dark"] .footer>p{color:#c4aecb}
   padding-bottom: 0.35em;
   margin-bottom: 0.15em;
 }
+
+
+/* Give the cat-face glyph its own fallback font and safe line box */
+.creator .handwrite {
+  overflow: visible;
+  white-space: normal;
+  line-height: 1.9;
+}
+.creator .cat-signoff {
+  display: inline-block;
+  font-family: "Segoe UI Symbol", "Noto Sans", "Apple Symbols", sans-serif;
+  font-size: 0.88em;
+  line-height: 1.7;
+  padding: 0.08em 0.12em 0.18em;
+  vertical-align: -0.08em;
+  white-space: nowrap;
+}
