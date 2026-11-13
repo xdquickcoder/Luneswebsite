@@ -72,14 +72,14 @@ function App() {
 
       <section className="hero" id="home">
         <div className="hero-copy">
-          <p className="eyebrow">✦ a tiny corner of the internet ✦</p>
+          <p className="eyebrow">✦ LUNE'S MOONLIT STREAM DEN · ฅ^•ﻌ•^ฅ ✦</p>
           <h1>{hello}<span className="period">.</span></h1>
           <p className="intro">i'm Lune!! your local moonlit catgirl streamer ♡ come hang out, say meow, and stay a lil while nya~</p>
           <div className="hero-actions">
             <a className="button primary" href="#about">come say hii <span>↗</span></a>
             <button className="button quiet" onClick={() => setRadioOn((v) => !v)}>{radioOn ? "♫ radio playing" : "♫ turn on the radio"}</button>
           </div>
-          <p className="tiny-note">currently: collecting moonlight & forgetting why i opened this tab</p>
+          <p className="tiny-note">currently: buffering? nooo just chasing moonbeams ♡</p>
         </div>
         <div className="moon-wrap">
           <button className="moon-button" onClick={() => setPhase((p) => (p + 1) % 8)} aria-label="Change the moon phase">
@@ -95,19 +95,19 @@ function App() {
       <section className="about section" id="about">
         <div className="section-label"><span>01 / hello there</span><span>✧</span></div>
         <div className="about-grid">
-          <div><p className="script">oh, hiiii!</p><h2>the girl behind<br />the <em>moonlight.</em></h2></div>
+          <div><p className="script">oh, hiiii!</p><h2>your favourite<br />moonlit <em>catgirl.</em></h2></div>
           <div className="about-text"><p>i'm Lune — catgirl streamer, professional daydreamer, occasional sleepy kitty, and collector of shiny little things.</p><p>this is my tiny corner between streams! expect cozy chaos, moon thoughts, games, silly updates, and the occasional nya. make yourself comfy, okay?</p><span className="signature">stay soft, okay? ♡</span></div>
         </div>
-        <div className="traits"><span>✦ purple everything</span><span>✦ late-night playlists</span><span>✦ tiny creatures</span><span>✦ moon watching</span></div>
+        <div className="traits"><span>✦ cozy streams</span><span>✦ late-night games</span><span>✦ cat ears always on</span><span>✦ moon watching</span></div>
       </section>
 
       <section className="little section" id="little-things">
         <div className="section-label"><span>02 / scattered thoughts</span><span>✧</span></div>
-        <div className="little-heading"><h2>little <em>things.</em></h2><p>small thoughts, no particular order.</p></div>
+        <div className="little-heading"><h2>little <em>things.</em></h2><p>stream break thoughts & tiny meow-sized updates.</p></div>
         <div className="note-grid">
           {notes.map((note, i) => <article className={`note note-${i + 1}`} key={note.date}><span className="note-pin">✦</span><p className="note-date">{note.date}</p><p>{note.text}</p><span className="note-mark">{["☾", "✿", "♡"][i]}</span></article>)}
         </div>
-        <div className="radio-card"><div className="radio-icon">♫</div><div><span className="eyebrow">Lune's tiny radio</span><h3>{radioOn ? "the vibes are on" : "a little quiet in here"}</h3><p>{radioOn ? "imagine a soft playlist playing in the background. very cozy. very important." : "press the button up top to switch the radio mood on."}</p></div><span className={radioOn ? "equalizer active" : "equalizer"}><i /><i /><i /><i /><i /></span></div>
+        <div className="radio-card"><div className="radio-icon">♫</div><div><span className="eyebrow">Lune's tiny radio</span><h3>{radioOn ? "the vibes are on" : "a little quiet in here"}</h3><p>{radioOn ? "imagine a soft playlist playing in the background. very cozy. very important." : "a tiny pretend radio for cozy stream intermissions."}</p></div><span className={radioOn ? "equalizer active" : "equalizer"}><i /><i /><i /><i /><i /></span></div>
       </section>
 
       <section className="guestbook section" id="guestbook">
@@ -124,7 +124,7 @@ function App() {
         <div className="guest-list">{guests.length === 0 ? <p className="empty-note">no notes yet… be the first little star? ✧</p> : guests.map((guest, i) => <article className="guest-entry" key={i}><span className="guest-star">✧</span><div><p>{guest.message}</p><span>— {guest.name} · {guest.time}</span></div></article>)}</div>
       </section>
 
-      <footer><a className="wordmark" href="#home">lune<span>☾</span></a><p>that's all for nowww. go drink some water, okay? ♡</p><div className="socials"><a href="https://twitch.tv/" target="_blank" rel="noreferrer">twitch ↗</a><a href="https://youtube.com/" target="_blank" rel="noreferrer">youtube ↗</a><a href="https://discord.com/" target="_blank" rel="noreferrer">discord ↗</a></div><small>© {new Date().getFullYear()} Lune · made under the same moon</small></footer>
+      <footer><a className="wordmark" href="#home">lune<span>☾</span></a><p>that's all for nowww, nya~ drink some water and be pawsitive ♡</p><div className="socials"><a href="https://twitch.tv/" target="_blank" rel="noreferrer">twitch ↗</a><a href="https://youtube.com/" target="_blank" rel="noreferrer">youtube ↗</a><a href="https://discord.com/" target="_blank" rel="noreferrer">discord ↗</a></div><small>© {new Date().getFullYear()} Lune · made under the same moon</small></footer>
 
       {floaties.map((item) => <span className="floaty" key={item.id} style={{ left: item.x, top: item.y }}>{item.face}</span>)}
     </main>
