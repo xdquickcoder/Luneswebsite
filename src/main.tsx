@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
@@ -32,9 +32,7 @@ async function loadPosts(): Promise<CommunityPost[]> {
 
 function App() {
   const [phase, setPhase] = useState(1);
-  const [radio, setRadio] = useState(false);
-  const [radioVolume, setRadioVolume] = useState(35);
-  const audioRef = useRef<{ context: AudioContext; gain: GainNode } | null>(null);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [hello, setHello] = useState("goood meowwwning");
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [postType, setPostType] = useState<"fanart" | "kindword">("fanart");
@@ -52,43 +50,7 @@ function App() {
     if (COMMUNITY_READY) loadPosts().then(setPosts).catch(() => setNotice("The community board is taking a tiny nap. Try again later!"));
   }, []);
 
-  async function toggleRadio() {
-    try {
-      let audio = audioRef.current;
-      if (!audio) {
-        const context = new AudioContext();
-        const gain = context.createGain();
-        gain.gain.value = radioVolume / 100 * 0.035;
-        gain.connect(context.destination);
-        [110, 164.81, 220].forEach((frequency, index) => {
-          const oscillator = context.createOscillator();
-          const voice = context.createGain();
-          oscillator.type = "sine";
-          oscillator.frequency.value = frequency;
-          voice.gain.value = index === 0 ? 0.5 : 0.22;
-          oscillator.connect(voice);
-          voice.connect(gain);
-          oscillator.start();
-        });
-        audio = { context, gain };
-        audioRef.current = audio;
-      }
-      if (audio.context.state === "running") {
-        await audio.context.suspend();
-        setRadio(false);
-      } else {
-        await audio.context.resume();
-        setRadio(true);
-      }
-    } catch {
-      setNotice("Your browser couldn't start the ambient signal. Try enabling audio for this page.");
-    }
-  }
-
-  function changeRadioVolume(value: number) {
-    setRadioVolume(value);
-    if (audioRef.current) audioRef.current.gain.gain.setTargetAtTime(value / 100 * 0.035, audioRef.current.context.currentTime, 0.08);
-  }
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
   function sprinkle(event: React.MouseEvent<HTMLElement>) {
     if ((event.target as HTMLElement).closest("a,button,input,textarea,select,label")) return;
@@ -138,7 +100,7 @@ function App() {
     <header className="nav">
       <a className="brand" href="#home">LUNEKO <span>NEKO</span><i>☾</i></a>
       <nav><a href="#lore">the lore</a><a href="#streams">stream vibes</a><a href="#community">community</a><a href="#frequencies">find me</a></nav>
-      <a className="nav-live" href="https://www.twitch.tv/lunekoneko" target="_blank" rel="noreferrer"><b /> visit twitch ↗</a>
+      <div className="nav-actions"><button className="theme-toggle" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`} title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}><span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span><small>{theme === "light" ? "night mode" : "day mode"}</small></button><a className="nav-live" href="https://www.twitch.tv/lunekoneko" target="_blank" rel="noreferrer"><b /> visit twitch ↗</a></div>
     </header>
 
     <section className="hero" id="home">
@@ -178,7 +140,6 @@ function App() {
         <article className="stream-card explore-card"><span className="card-index">03 / DISCOVER</span><div className="card-icon">⌕</div><h3>HIDDEN<br/>GEM HUNT</h3><p>new games, weird games, your recommendations. let's find our next obsession.</p><span className="card-foot">SUGGEST A GAME!</span></article>
         <article className="stream-card wow-card"><span className="card-index">04 / TRYHARD</span><div className="card-icon">⚔</div><h3>WOW<br/>QUESTS</h3><p>occasionally locking in on WoW. en español? seguramente xdd.</p><span className="card-foot">AGGRO ACQUIRED</span></article>
       </div>
-      <div className="radio-bar"><button onClick={toggleRadio} className={radio ? "radio-toggle playing" : "radio-toggle"} aria-label={radio ? "Pause ambient signal" : "Play ambient signal"}>{radio ? "Ⅱ" : "▶"}</button><div className="radio-copy"><small>LUNE'S AMBIENT FREQUENCY</small><p>{radio ? "soft lunar hum · signal active ♫" : "press play for a little original space-station ambience"}</p></div><label className="radio-volume">VOL <input aria-label="Ambient signal volume" type="range" min="0" max="100" value={radioVolume} onChange={(event) => changeRadioVolume(Number(event.target.value))} /></label><div className={radio ? "soundwave active" : "soundwave"} aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i}/>)}</div></div>
     </section>
 
     <section className="creator section">
@@ -213,7 +174,7 @@ function App() {
     <section className="socials section" id="frequencies">
       <div className="section-head"><span>05 / SATELLITE FREQUENCIES</span><span>✦ SIGNAL FOUND ✦</span></div>
       <div className="social-heading"><h2>FIND ME<br/><em>OUT THERE.</em></h2><p>connect with Lune outside the forest! drop a follow to catch all the silly clips, art and life updates. (っ´∀｀)っ</p></div>
-      <div className="social-grid">{socials.map((s,i)=><a className="social-link" href={s.url} target="_blank" rel="noreferrer" key={s.name}><span className="social-number">0{i+1}</span><span className="social-mark">{s.mark}</span><span className="social-name">{s.name}<small>{s.detail}</small></span><span className="social-arrow">↗</span></a>)}</div>
+      <div className="social-grid">{socials.map((s,i)=><a className="social-link" href={s.url} target="_blank" rel="noreferrer" key={s.name}><span className="social-number">0{i+1}</span><span className={`social-mark social-${s.name.toLowerCase().replace(/[^a-z]/g,"")}`} aria-hidden="true">{s.name === "Discord" ? <svg viewBox="0 0 24 24"><path d="M19.7 5.2a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.3.7 13.3 1.1 17.2a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a12.5 12.5 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.2-12zM8.8 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg> : s.mark}</span><span className="social-name">{s.name}<small>{s.detail}</small></span><span className="social-arrow">↗</span></a>)}</div>
     </section>
 
     <footer className="footer"><a className="brand" href="#home">LUNEKO <span>NEKO</span><i>☾</i></a><p>transmission ending… until next time, nya~</p><span className="footer-code">MADE WITH MOONLIGHT & CAT HAIR · (=^･ω･^=)</span><a className="back-top" href="#home">BACK TO ORBIT ↑</a></footer>
