@@ -1,134 +1,183 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
-const faces = [":3", " =^･ω･^=", "(｡•̀ᴗ-)✧", "(っ´∀｀)っ", "nya~", "♡"];
-const notes = [
-  { date: "little reminder", text: "hydrate, stretch those ears, and be nice to yourself, okay? ♡" },
-  { date: "tiny thought", text: "the moon is just a night-light for people who stay up too late." },
-  { date: "important research", text: "streamer science: 70% cozy vibes, 20% meowing, 10% actually knowing what i'm doing." },
+const socials = [
+  { name: "Twitch", detail: "live streams & chaos", url: "https://www.twitch.tv/lunekoneko", mark: "↗" },
+  { name: "Twitter / X", detail: "updates & tiny thoughts", url: "https://x.com/LunekoNekoVT", mark: "𝕏" },
+  { name: "TikTok", detail: "clippity clips", url: "https://www.tiktok.com/@lunekoneko", mark: "♪" },
+  { name: "YouTube", detail: "videos & stream bits", url: "https://www.youtube.com/@LunekoNekoVT", mark: "▶" },
+  { name: "Instagram", detail: "art & life snapshots", url: "https://www.instagram.com/lunekoneko/", mark: "◎" },
+  { name: "VGen", detail: "commissions & creations", url: "https://vgen.co/lunekoneko", mark: "✳" },
+  { name: "Carrd", detail: "all the important links", url: "https://lunekoneko.carrd.co/", mark: "♡" },
 ];
+const phases = ["new moon", "waxing crescent", "first quarter", "waxing gibbous", "full moon", "waning gibbous", "last quarter", "waning crescent"];
+const emotes = [":3", "=^･ω･^=", "(っ´∀｀)っ", "nya~", "ฅ^•ﻌ•^ฅ", "✦"];
 
-function greeting() {
-  const hour = new Date().getHours();
-  if (hour < 11) return "goood meowwwning";
-  if (hour < 17) return "goood affternoon";
-  if (hour < 22) return "heyyy, good evening";
-  return "goood nyyyight…";
+type CommunityPost = { id: string; kind: "fanart" | "kindword"; name: string | null; message: string; image_url: string | null; created_at: string };
+
+const SUPABASE_URL = (import.meta as any).env?.VITE_SUPABASE_URL as string | undefined;
+const SUPABASE_KEY = (import.meta as any).env?.VITE_SUPABASE_ANON_KEY as string | undefined;
+const COMMUNITY_READY = Boolean(SUPABASE_URL && SUPABASE_KEY);
+
+async function loadPosts(): Promise<CommunityPost[]> {
+  if (!COMMUNITY_READY) return [];
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/lune_submissions?select=id,kind,name,message,image_url,created_at&approved=eq.true&order=created_at.desc&limit=30`, {
+    headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}` },
+  });
+  if (!response.ok) throw new Error("The community board couldn't load just now.");
+  return response.json();
 }
 
 function App() {
-  const [hello, setHello] = useState(greeting);
-  const [phase, setPhase] = useState(0);
-  const [radioOn, setRadioOn] = useState(false);
-  const [guestName, setGuestName] = useState("");
-  const [guestMessage, setGuestMessage] = useState("");
-  const [guests, setGuests] = useState<Array<{ name: string; message: string; time: string }>>(() => {
-    try { return JSON.parse(localStorage.getItem("lune-guestbook") || "[]"); } catch { return []; }
-  });
+  const [phase, setPhase] = useState(1);
+  const [radio, setRadio] = useState(false);
+  const [hello, setHello] = useState("goood meowwwning");
+  const [posts, setPosts] = useState<CommunityPost[]>([]);
+  const [postType, setPostType] = useState<"fanart" | "kindword">("fanart");
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [sending, setSending] = useState(false);
+  const [notice, setNotice] = useState("");
   const [floaties, setFloaties] = useState<Array<{ id: number; x: number; y: number; face: string }>>([]);
   const [nextId, setNextId] = useState(0);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setHello(greeting()), 60_000);
-    return () => window.clearInterval(timer);
+    const hour = new Date().getHours();
+    setHello(hour < 11 ? "goood meowwwning" : hour < 17 ? "goood affternoon" : hour < 22 ? "heyyy, good evening" : "goood nyyyight…");
+    if (COMMUNITY_READY) loadPosts().then(setPosts).catch(() => setNotice("The community board is taking a tiny nap. Try again later!"));
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem("lune-guestbook", JSON.stringify(guests));
-  }, [guests]);
-
-  const moonNames = useMemo(() => ["new moon", "waxing crescent", "first quarter", "waxing gibbous", "full moon", "waning gibbous", "last quarter", "waning crescent"], []);
-  const moonGlyphs = ["●", "☽", "◐", "◕", "○", "◕", "◑", "◔"];
-
   function sprinkle(event: React.MouseEvent<HTMLElement>) {
-    if ((event.target as HTMLElement).closest("button, a, input, textarea, form")) return;
+    if ((event.target as HTMLElement).closest("a,button,input,textarea,select,label")) return;
     const id = nextId;
     setNextId((n) => n + 1);
-    setFloaties((items) => [...items, { id, x: event.clientX, y: event.clientY, face: faces[Math.floor(Math.random() * faces.length)] }]);
-    window.setTimeout(() => setFloaties((items) => items.filter((item) => item.id !== id)), 1500);
+    setFloaties((old) => [...old, { id, x: event.clientX, y: event.clientY, face: emotes[Math.floor(Math.random() * emotes.length)] }]);
+    window.setTimeout(() => setFloaties((old) => old.filter((item) => item.id !== id)), 1450);
   }
 
-  function signGuestbook(event: React.FormEvent) {
+  async function submitPost(event: React.FormEvent) {
     event.preventDefault();
-    const name = guestName.trim();
-    const message = guestMessage.trim();
-    if (!name || !message) return;
-    setGuests((items) => [{ name: name.slice(0, 24), message: message.slice(0, 160), time: new Date().toLocaleDateString() }, ...items].slice(0, 12));
-    setGuestName("");
-    setGuestMessage("");
+    if (!COMMUNITY_READY) { setNotice("Community posting is not connected yet. The site owner needs to finish the setup in README first."); return; }
+    if (!message.trim()) return;
+    if (postType === "fanart" && !file) { setNotice("Please add an image for your fan art post!"); return; }
+    if (file && (!file.type.startsWith("image/") || file.size > 8 * 1024 * 1024)) { setNotice("Please choose an image under 8 MB."); return; }
+    setSending(true); setNotice("");
+    try {
+      let imageUrl: string | null = null;
+      if (file) {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+        const path = `${crypto.randomUUID()}-${safeName}`;
+        const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/lune-community/${path}`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": file.type, "x-upsert": "false" },
+          body: file,
+        });
+        if (!upload.ok) throw new Error("Image upload didn't work. Please try a different image.");
+        imageUrl = `${SUPABASE_URL}/storage/v1/object/public/lune-community/${path}`;
+      }
+      const insert = await fetch(`${SUPABASE_URL}/rest/v1/lune_submissions`, {
+        method: "POST",
+        headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ kind: postType, name: name.trim() || null, message: message.trim().slice(0, 500), image_url: imageUrl, approved: false }),
+      });
+      if (!insert.ok) throw new Error("Your post couldn't be sent. Please try again in a moment.");
+      setName(""); setMessage(""); setFile(null);
+      const input = document.getElementById("community-file") as HTMLInputElement | null;
+      if (input) input.value = "";
+      setNotice("Sent to Lune's little review queue! If approved, it'll appear on the board. Thank youuu ♡");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Something went wrong. Try again?");
+    } finally { setSending(false); }
   }
 
-  return (
-    <main onClick={sprinkle}>
-      <div className="grain" aria-hidden="true" />
-      <header className="topbar">
-        <a className="wordmark" href="#home">lune<span>☾</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#about">about</a><a href="#little-things">little things</a><a href="#guestbook">guestbook</a>
-        </nav>
-        <span className="status"><i /> somewhere online</span>
-      </header>
+  return <main onClick={sprinkle}>
+    <div className="starfield" aria-hidden="true" />
+    <header className="nav">
+      <a className="brand" href="#home">LUNEKO <span>NEKO</span><i>☾</i></a>
+      <nav><a href="#lore">the lore</a><a href="#streams">stream vibes</a><a href="#community">community</a><a href="#frequencies">find me</a></nav>
+      <a className="nav-live" href="https://www.twitch.tv/lunekoneko" target="_blank" rel="noreferrer"><b /> visit twitch ↗</a>
+    </header>
 
-      <section className="hero" id="home">
-        <div className="hero-copy">
-          <p className="eyebrow">✦ LUNE'S MOONLIT STREAM DEN · ฅ^•ﻌ•^ฅ ✦</p>
-          <h1>{hello}<span className="period">.</span></h1>
-          <p className="intro">i'm Lune!! your local moonlit catgirl streamer ♡ come hang out, say meow, and stay a lil while nya~</p>
-          <div className="hero-actions">
-            <a className="button primary" href="#about">come say hii <span>↗</span></a>
-            <button className="button quiet" onClick={() => setRadioOn((v) => !v)}>{radioOn ? "♫ radio playing" : "♫ turn on the radio"}</button>
-          </div>
-          <p className="tiny-note">currently: buffering? nooo just chasing moonbeams ♡</p>
+    <section className="hero" id="home">
+      <div className="hero-copy">
+        <div className="eyebrow"><span>✦</span> TRANSMISSION RECEIVED · EARTH SECTOR <span>✦</span></div>
+        <p className="greeting">{hello}, earthlings!</p>
+        <h1>LOST IN<br/><em>MOONLIGHT.</em></h1>
+        <p className="hero-desc">a lunar explorer, a slightly glitched landing, and one very silly space catgirl. you've found Lune's little corner of the universe. come hang out, nya~</p>
+        <div className="hero-buttons"><a className="btn btn-bright" href="https://www.twitch.tv/lunekoneko" target="_blank" rel="noreferrer">☾ catch me on twitch <span>↗</span></a><a className="btn btn-ghost" href="#lore">explore my lore ↓</a></div>
+        <div className="hero-meta"><span>✧ SELF-PRODUCED VTUBER</span><span>✧ ARTIST IN TRAINING</span><span>✧ SPACE CAT ENTITY</span></div>
+      </div>
+      <div className="moon-scene">
+        <div className="orbit orbit-a"/><div className="orbit orbit-b"/>
+        <button className={`big-moon phase-${phase}`} onClick={() => setPhase((p) => (p + 1) % 8)} aria-label="Change moon phase"><span/></button>
+        <div className="moon-tag">CLICK TO TUNE THE MOON <b>↗</b><small>{phases[phase]}</small></div>
+        <span className="planet planet-a">✦</span><span className="planet planet-b">✧</span><span className="planet planet-c">·</span>
+        <div className="moon-stamp">LUNAR<br/>SIGNAL<br/><strong>№ 07</strong></div>
+      </div>
+      <div className="hero-bottom"><span>∘☽•····························•✦</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section className="lore section" id="lore">
+      <div className="section-head"><span>01 / THE INCIDENT</span><span>✦ FIELD NOTES FROM EARTH ✦</span></div>
+      <div className="lore-grid">
+        <div><p className="kicker">sooo... funny story</p><h2>ONE SMALL<br/>STEP FOR CAT.<br/><em>ONE BIG GLITCH.</em></h2></div>
+        <div className="lore-copy"><p className="dropcap">Lune was a lunar spirit explorer, peacefully drifting between stars… until a rather unfortunate landing glitch sent her straight to Earth.</p><p>Now she's stuck in a hybrid space-catgirl body, trying to repair her transmission frequencies one stream at a time. The signal gets a little fuzzy, the games get a little chaotic, and the meows? Those are perfectly intentional.</p><p className="handwrite">mission status: still figuring it out, nya~ ♡</p></div>
+      </div>
+      <div className="signal-strip"><span>ORIGIN <b>THE MOON</b></span><span>STATUS <b>EARTH-BOUND</b></span><span>SPECIES <b>LUNAR CATGIRL</b></span><span>MISSION <b>RESTORE SIGNAL</b></span></div>
+    </section>
+
+    <section className="streams section" id="streams">
+      <div className="section-head"><span>02 / ON THE FREQUENCY</span><span>✦ WHAT'S HAPPENING ON STREAM ✦</span></div>
+      <div className="stream-title"><h2>COZY CHAOS<br/><em>& PIXEL NOSTALGIA.</em></h2><p>pull up a comfy chair. the controller is charged (probably).</p></div>
+      <div className="stream-grid">
+        <article className="stream-card art-card"><span className="card-index">01 / CREATE</span><div className="card-icon">✎</div><h3>COMFY ART<br/>SESSIONS</h3><p>sketches, doodles, learning as i go & making little worlds one layer at a time.</p><span className="card-foot">ART MODE: ON ♡</span></article>
+        <article className="stream-card retro-card"><span className="card-index">02 / REWIND</span><div className="card-icon">▣</div><h3>PS2 & DS<br/>NOSTALGIA</h3><p>dusting off old favourites and chasing that unmistakable retro-game feeling.</p><span className="card-foot">MEMORY CARD FOUND</span></article>
+        <article className="stream-card explore-card"><span className="card-index">03 / DISCOVER</span><div className="card-icon">⌕</div><h3>HIDDEN<br/>GEM HUNT</h3><p>new games, weird games, your recommendations. let's find our next obsession.</p><span className="card-foot">SUGGEST A GAME!</span></article>
+        <article className="stream-card wow-card"><span className="card-index">04 / TRYHARD</span><div className="card-icon">⚔</div><h3>WOW<br/>QUESTS</h3><p>occasionally locking in on WoW. en español? seguramente xdd.</p><span className="card-foot">AGGRO ACQUIRED</span></article>
+      </div>
+      <div className="radio-bar"><button onClick={() => setRadio((v) => !v)} className={radio ? "radio-toggle playing" : "radio-toggle"}>{radio ? "Ⅱ" : "▶"}</button><div><small>LUNE'S BACKGROUND FREQUENCY</small><p>{radio ? "radio signal active · imagine the coziest playlist ♫" : "a tiny radio switch for the stream-room atmosphere"}</p></div><div className={radio ? "soundwave active" : "soundwave"}>{Array.from({length:18},(_,i)=><i key={i}/>)}</div></div>
+    </section>
+
+    <section className="creator section">
+      <div className="creator-orb">✧<span>MAKE<br/> & MAGIC</span></div>
+      <div><div className="section-head"><span>03 / BEHIND THE AVATAR</span><span>✦ DIY SPACE STATION ✦</span></div><p className="kicker">made by these paws</p><h2>THE CAT, THE ARTIST<br/>& THE <em>RIGGING.</em></h2><p>I'm a self-produced VTuber, newbie artist and rigger, and a future animation student! This little space-cat project is a work in progress, built with curiosity, late nights, and a whole lot of trial and error.</p><p className="handwrite">learning, creating, and meowing through it all (=^･ω･^=)</p></div>
+    </section>
+
+    <section className="community section" id="community">
+      <div className="section-head"><span>04 / THE CONSTELLATION</span><span>✦ MADE OF YOU ✦</span></div>
+      <div className="community-heading"><div><p className="kicker">a little love from earth</p><h2>THE <em>COMMUNITY</em><br/>GARDEN.</h2></div><p>fan creations, sweet messages, and tiny reminders that the signal reaches further than the moon. ♡</p></div>
+      <div className="community-layout">
+        <div className="community-board">
+          <div className="board-top"><span>✧ TRANSMISSION WALL</span><span>APPROVED SIGNALS ONLY</span></div>
+          {posts.length ? <div className="post-grid">{posts.map(post=><article className="community-post" key={post.id}>{post.image_url && <img src={post.image_url} alt={post.message || "Community fan art"} loading="lazy" />}<span className="post-kind">{post.kind === "fanart" ? "✿ FAN ART" : "♡ KIND WORDS"}</span><p>{post.message}</p>{post.name && <small>— {post.name}</small>}</article>)}</div> : <div className="board-empty"><span>☾</span><h3>THE WALL IS WAITING FOR STARS.</h3><p>{COMMUNITY_READY ? "No approved transmissions yet. Yours could be the first!" : "The community board is being calibrated. The owner needs to connect its shared gallery before posts can appear here."}</p><div className="empty-stars">✦　·　✧　·　✦</div></div>}
+          <div className="board-bottom">END OF TRANSMISSION <span>✦ LUNEKO NEKO ✦</span></div>
         </div>
-        <div className="moon-wrap">
-          <button className="moon-button" onClick={() => setPhase((p) => (p + 1) % 8)} aria-label="Change the moon phase">
-            <span className="moon">{moonGlyphs[phase]}</span>
-            <span className="moon-orbit orbit-one" /><span className="moon-orbit orbit-two" />
-          </button>
-          <span className="moon-caption">tap the moon · {moonNames[phase]}</span>
-          <span className="spark spark-a">✧</span><span className="spark spark-b">·</span><span className="spark spark-c">✦</span>
-        </div>
-        <div className="hero-bottom"><span>✳ EST. whenever</span><span>made with a little bit of whimsy</span><span>scroll for more ↓</span></div>
-      </section>
+        <form className="submit-card" onSubmit={submitPost}>
+          <div className="submit-head"><span>✧ SEND A TRANSMISSION</span><span>♡</span></div>
+          <h3>LEAVE A LITTLE<br/><em>SOMETHING.</em></h3>
+          <p>made some art? have a kind word? send it over, earthling!</p>
+          <div className="type-switch"><button type="button" className={postType==="fanart"?"selected":""} onClick={()=>setPostType("fanart")}>✿ fan art</button><button type="button" className={postType==="kindword"?"selected":""} onClick={()=>setPostType("kindword")}>♡ nice words</button></div>
+          <label className="field-label">NAME <span>(optional)</span><input value={name} onChange={e=>setName(e.target.value)} maxLength={40} placeholder="mystery moon person"/></label>
+          <label className="field-label">MESSAGE<textarea value={message} onChange={e=>setMessage(e.target.value)} maxLength={500} rows={3} placeholder={postType==="fanart"?"tell Lune about your creation...":"send Lune a little encouragement..."} required/></label>
+          {postType==="fanart" && <label className="upload-box" htmlFor="community-file"><span>＋</span><b>{file ? file.name : "ATTACH YOUR ARTWORK"}</b><small>IMAGE FILE · MAX 8 MB · JPG, PNG, GIF, WEBP</small><input id="community-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={e=>setFile(e.target.files?.[0] || null)}/></label>}
+          <button className="btn btn-bright send-btn" type="submit" disabled={sending}>{sending ? "SENDING SIGNAL..." : "SEND TO THE MOON  ↗"}</button>
+          <small className="moderation-note">Submissions are reviewed before appearing publicly. Please only share art you made or have permission to post.</small>
+          {notice && <p className="notice" role="status">{notice}</p>}
+        </form>
+      </div>
+    </section>
 
-      <section className="about section" id="about">
-        <div className="section-label"><span>01 / hello there</span><span>✧</span></div>
-        <div className="about-grid">
-          <div><p className="script">oh, hiiii!</p><h2>your favourite<br />moonlit <em>catgirl.</em></h2></div>
-          <div className="about-text"><p>i'm Lune — catgirl streamer, professional daydreamer, occasional sleepy kitty, and collector of shiny little things.</p><p>this is my tiny corner between streams! expect cozy chaos, moon thoughts, games, silly updates, and the occasional nya. make yourself comfy, okay?</p><span className="signature">stay soft, okay? ♡</span></div>
-        </div>
-        <div className="traits"><span>✦ cozy streams</span><span>✦ late-night games</span><span>✦ cat ears always on</span><span>✦ moon watching</span></div>
-      </section>
+    <section className="socials section" id="frequencies">
+      <div className="section-head"><span>05 / SATELLITE FREQUENCIES</span><span>✦ SIGNAL FOUND ✦</span></div>
+      <div className="social-heading"><h2>FIND ME<br/><em>OUT THERE.</em></h2><p>connect with Lune outside the forest! drop a follow to catch all the silly clips, art and life updates. (っ´∀｀)っ</p></div>
+      <div className="social-grid">{socials.map((s,i)=><a className="social-link" href={s.url} target="_blank" rel="noreferrer" key={s.name}><span className="social-number">0{i+1}</span><span className="social-mark">{s.mark}</span><span className="social-name">{s.name}<small>{s.detail}</small></span><span className="social-arrow">↗</span></a>)}</div>
+    </section>
 
-      <section className="little section" id="little-things">
-        <div className="section-label"><span>02 / scattered thoughts</span><span>✧</span></div>
-        <div className="little-heading"><h2>little <em>things.</em></h2><p>stream break thoughts & tiny meow-sized updates.</p></div>
-        <div className="note-grid">
-          {notes.map((note, i) => <article className={`note note-${i + 1}`} key={note.date}><span className="note-pin">✦</span><p className="note-date">{note.date}</p><p>{note.text}</p><span className="note-mark">{["☾", "✿", "♡"][i]}</span></article>)}
-        </div>
-        <div className="radio-card"><div className="radio-icon">♫</div><div><span className="eyebrow">Lune's tiny radio</span><h3>{radioOn ? "the vibes are on" : "a little quiet in here"}</h3><p>{radioOn ? "imagine a soft playlist playing in the background. very cozy. very important." : "a tiny pretend radio for cozy stream intermissions."}</p></div><span className={radioOn ? "equalizer active" : "equalizer"}><i /><i /><i /><i /><i /></span></div>
-      </section>
-
-      <section className="guestbook section" id="guestbook">
-        <div className="section-label"><span>03 / leave a tiny trace</span><span>✧</span></div>
-        <div className="guest-layout">
-          <div><p className="script">you made it!</p><h2>the <em>guestbook.</em></h2><p className="guest-intro">leave a little hello, a silly thought, or a tiny drawing made of punctuation. be kind to the next person, pls ♡</p></div>
-          <form className="guest-form" onSubmit={signGuestbook}>
-            <label>your name<input value={guestName} onChange={(e) => setGuestName(e.target.value)} maxLength={24} placeholder="mystery moon person" required /></label>
-            <label>a little message<textarea value={guestMessage} onChange={(e) => setGuestMessage(e.target.value)} maxLength={160} placeholder="goood meowwwning!! :3" rows={3} required /></label>
-            <button className="button primary" type="submit">sign the book <span>♡</span></button>
-            <span className="form-note">saved on this device · max 160 characters</span>
-          </form>
-        </div>
-        <div className="guest-list">{guests.length === 0 ? <p className="empty-note">no notes yet… be the first little star? ✧</p> : guests.map((guest, i) => <article className="guest-entry" key={i}><span className="guest-star">✧</span><div><p>{guest.message}</p><span>— {guest.name} · {guest.time}</span></div></article>)}</div>
-      </section>
-
-      <footer><a className="wordmark" href="#home">lune<span>☾</span></a><p>that's all for nowww, nya~ drink some water and be pawsitive ♡</p><div className="socials"><a href="https://twitch.tv/" target="_blank" rel="noreferrer">twitch ↗</a><a href="https://youtube.com/" target="_blank" rel="noreferrer">youtube ↗</a><a href="https://discord.com/" target="_blank" rel="noreferrer">discord ↗</a></div><small>© {new Date().getFullYear()} Lune · made under the same moon</small></footer>
-
-      {floaties.map((item) => <span className="floaty" key={item.id} style={{ left: item.x, top: item.y }}>{item.face}</span>)}
-    </main>
-  );
+    <footer className="footer"><a className="brand" href="#home">LUNEKO <span>NEKO</span><i>☾</i></a><p>transmission ending… until next time, nya~</p><span className="footer-code">MADE WITH MOONLIGHT & CAT HAIR · (=^･ω･^=)</span><a className="back-top" href="#home">BACK TO ORBIT ↑</a></footer>
+    {floaties.map(item=><span className="floaty" key={item.id} style={{left:item.x,top:item.y}}>{item.face}</span>)}
+  </main>;
 }
 
-createRoot(document.getElementById("root")!).render(<React.StrictMode><App /></React.StrictMode>);
+createRoot(document.getElementById("root")!).render(<React.StrictMode><App/></React.StrictMode>);
