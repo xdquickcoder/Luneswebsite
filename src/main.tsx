@@ -144,7 +144,7 @@ function App() {
 
     <section className="creator section">
       <div className="creator-orb">✧<span>MAKE<br/> & MAGIC</span></div>
-      <div><div className="section-head"><span>03 / BEHIND THE AVATAR</span><span>✦ DIY SPACE STATION ✦</span></div><p className="kicker">made by these paws</p><h2>THE CAT, THE ARTIST<br/>& THE <em>RIGGING.</em></h2><p>I'm a self-produced VTuber, newbie artist and rigger, and a future animation student! This little space-cat project is a work in progress, built with curiosity, late nights, and a whole lot of trial and error.</p><p className="handwrite">learning, creating, and meowing through it all (=^･ω･^=)</p></div>
+      <div><div className="section-head"><span>03 / BEHIND THE AVATAR</span><span>✦ DIY SPACE STATION ✦</span></div><p className="kicker">made by these paws</p><h2>THE CAT, THE ARTIST<br/>& THE <em>RIGGING.</em></h2><p>I'm a self-produced VTuber, newbie artist and rigger, and a future animation student! This little space-cat project is a work in progress, built with curiosity, late nights, and a whole lot of trial and error.</p><p className="handwrite">learning, creating, and meowing through it all <span className="cat-signoff">=^･ω･^=</span></p></div>
     </section>
 
     <section className="community section" id="community">
