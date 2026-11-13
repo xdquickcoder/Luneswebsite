@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
@@ -10,6 +10,7 @@ const socials = [
   { name: "Instagram", detail: "art & life snapshots", url: "https://www.instagram.com/lunekoneko/", mark: "◎" },
   { name: "VGen", detail: "commissions & creations", url: "https://vgen.co/lunekoneko", mark: "✳" },
   { name: "Carrd", detail: "all the important links", url: "https://lunekoneko.carrd.co/", mark: "♡" },
+  { name: "Discord", detail: "come hang out with the community", url: "https://discord.com/invite/ggXEdbxEDQ", mark: "◉" },
 ];
 const phases = ["new moon", "waxing crescent", "first quarter", "waxing gibbous", "full moon", "waning gibbous", "last quarter", "waning crescent"];
 const emotes = [":3", "=^･ω･^=", "(っ´∀｀)っ", "nya~", "ฅ^•ﻌ•^ฅ", "✦"];
@@ -32,6 +33,8 @@ async function loadPosts(): Promise<CommunityPost[]> {
 function App() {
   const [phase, setPhase] = useState(1);
   const [radio, setRadio] = useState(false);
+  const [radioVolume, setRadioVolume] = useState(35);
+  const audioRef = useRef<{ context: AudioContext; gain: GainNode } | null>(null);
   const [hello, setHello] = useState("goood meowwwning");
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [postType, setPostType] = useState<"fanart" | "kindword">("fanart");
@@ -48,6 +51,44 @@ function App() {
     setHello(hour < 11 ? "goood meowwwning" : hour < 17 ? "goood affternoon" : hour < 22 ? "heyyy, good evening" : "goood nyyyight…");
     if (COMMUNITY_READY) loadPosts().then(setPosts).catch(() => setNotice("The community board is taking a tiny nap. Try again later!"));
   }, []);
+
+  async function toggleRadio() {
+    try {
+      let audio = audioRef.current;
+      if (!audio) {
+        const context = new AudioContext();
+        const gain = context.createGain();
+        gain.gain.value = radioVolume / 100 * 0.035;
+        gain.connect(context.destination);
+        [110, 164.81, 220].forEach((frequency, index) => {
+          const oscillator = context.createOscillator();
+          const voice = context.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          voice.gain.value = index === 0 ? 0.5 : 0.22;
+          oscillator.connect(voice);
+          voice.connect(gain);
+          oscillator.start();
+        });
+        audio = { context, gain };
+        audioRef.current = audio;
+      }
+      if (audio.context.state === "running") {
+        await audio.context.suspend();
+        setRadio(false);
+      } else {
+        await audio.context.resume();
+        setRadio(true);
+      }
+    } catch {
+      setNotice("Your browser couldn't start the ambient signal. Try enabling audio for this page.");
+    }
+  }
+
+  function changeRadioVolume(value: number) {
+    setRadioVolume(value);
+    if (audioRef.current) audioRef.current.gain.gain.setTargetAtTime(value / 100 * 0.035, audioRef.current.context.currentTime, 0.08);
+  }
 
   function sprinkle(event: React.MouseEvent<HTMLElement>) {
     if ((event.target as HTMLElement).closest("a,button,input,textarea,select,label")) return;
@@ -137,7 +178,7 @@ function App() {
         <article className="stream-card explore-card"><span className="card-index">03 / DISCOVER</span><div className="card-icon">⌕</div><h3>HIDDEN<br/>GEM HUNT</h3><p>new games, weird games, your recommendations. let's find our next obsession.</p><span className="card-foot">SUGGEST A GAME!</span></article>
         <article className="stream-card wow-card"><span className="card-index">04 / TRYHARD</span><div className="card-icon">⚔</div><h3>WOW<br/>QUESTS</h3><p>occasionally locking in on WoW. en español? seguramente xdd.</p><span className="card-foot">AGGRO ACQUIRED</span></article>
       </div>
-      <div className="radio-bar"><button onClick={() => setRadio((v) => !v)} className={radio ? "radio-toggle playing" : "radio-toggle"}>{radio ? "Ⅱ" : "▶"}</button><div><small>LUNE'S BACKGROUND FREQUENCY</small><p>{radio ? "radio signal active · imagine the coziest playlist ♫" : "a tiny radio switch for the stream-room atmosphere"}</p></div><div className={radio ? "soundwave active" : "soundwave"}>{Array.from({length:18},(_,i)=><i key={i}/>)}</div></div>
+      <div className="radio-bar"><button onClick={toggleRadio} className={radio ? "radio-toggle playing" : "radio-toggle"} aria-label={radio ? "Pause ambient signal" : "Play ambient signal"}>{radio ? "Ⅱ" : "▶"}</button><div className="radio-copy"><small>LUNE'S AMBIENT FREQUENCY</small><p>{radio ? "soft lunar hum · signal active ♫" : "press play for a little original space-station ambience"}</p></div><label className="radio-volume">VOL <input aria-label="Ambient signal volume" type="range" min="0" max="100" value={radioVolume} onChange={(event) => changeRadioVolume(Number(event.target.value))} /></label><div className={radio ? "soundwave active" : "soundwave"} aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i}/>)}</div></div>
     </section>
 
     <section className="creator section">
