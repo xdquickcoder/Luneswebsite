@@ -83,13 +83,15 @@ function App() {
       const insert = await fetch(`${SUPABASE_URL}/rest/v1/lune_submissions`, {
         method: "POST",
         headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({ kind: postType, name: name.trim() || null, message: message.trim().slice(0, 500), image_url: imageUrl, approved: false }),
+        body: JSON.stringify({ kind: postType, name: name.trim() || null, message: message.trim().slice(0, 500), image_url: imageUrl, approved: true }),
       });
       if (!insert.ok) throw new Error("Your post couldn't be sent. Please try again in a moment.");
       setName(""); setMessage(""); setFile(null);
       const input = document.getElementById("community-file") as HTMLInputElement | null;
       if (input) input.value = "";
-      setNotice("Sent to Lune's little review queue! If approved, it'll appear on the board. Thank youuu ♡");
+      const updatedPosts = await loadPosts();
+      setPosts(updatedPosts);
+      setNotice("Your transmission is live on the wall! Thank youuu ♡");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Something went wrong. Try again?");
     } finally { setSending(false); }
@@ -165,7 +167,7 @@ function App() {
           <label className="field-label">MESSAGE<textarea value={message} onChange={e=>setMessage(e.target.value)} maxLength={500} rows={3} placeholder={postType==="fanart"?"tell Lune about your creation...":"send Lune a little encouragement..."} required/></label>
           {postType==="fanart" && <label className="upload-box" htmlFor="community-file"><span>＋</span><b>{file ? file.name : "ATTACH YOUR ARTWORK"}</b><small>IMAGE FILE · MAX 8 MB · JPG, PNG, GIF, WEBP</small><input id="community-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={e=>setFile(e.target.files?.[0] || null)}/></label>}
           <button className="btn btn-bright send-btn" type="submit" disabled={sending}>{sending ? "SENDING SIGNAL..." : "SEND TO THE MOON  ↗"}</button>
-          <small className="moderation-note">Submissions are reviewed before appearing publicly. Please only share art you made or have permission to post.</small>
+          <small className="moderation-note">Posts appear on the wall automatically. Please only share kind messages and art you made or have permission to post.</small>
           {notice && <p className="notice" role="status">{notice}</p>}
         </form>
       </div>
