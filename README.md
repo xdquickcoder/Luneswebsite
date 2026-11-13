@@ -28,7 +28,7 @@ VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_PUBLIC_KEY
 ```
 5. Redeploy.
 
-The anon key is meant for public frontend use. Never put a service-role key in browser code. New posts are pending and do not appear publicly until a moderator reviews them and sets `approved = true` in Supabase. This helps protect the community from spam and unwanted uploads.
+The anon key is meant for public frontend use. Never put a service-role key in browser code. New fan-art and kind-word posts are automatically approved and appear publicly on the community wall. This keeps the wall lively, but it also means spam or unwanted uploads can appear; check the Supabase table regularly and remove anything inappropriate. Existing posts that were already pending before this change stay pending until you manually set `approved = true`.
 
 Fan art accepts JPG, PNG, GIF and WEBP up to 8 MB. Submitters are asked to share only artwork they made or have permission to post.
 
