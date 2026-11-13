@@ -192,3 +192,17 @@ html[data-theme="dark"] .social-mark{box-shadow:none}
 html[data-theme="dark"] .footer{border-color:#594763}
 html[data-theme="dark"] .footer>p{color:#c4aecb}
 @media(max-width:700px){.nav-actions{gap:7px}.theme-toggle{padding:7px 9px}.theme-toggle small{display:none}}
+
+
+/* Keep the creator sign-off and its final cat face fully visible */
+.creator,
+.creator > div:last-child,
+.creator .handwrite {
+  overflow: visible;
+}
+.creator .handwrite {
+  display: block;
+  line-height: 1.8;
+  padding-bottom: 0.35em;
+  margin-bottom: 0.15em;
+}
