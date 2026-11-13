@@ -133,3 +133,62 @@ main{background-color:#f6eff2;background-image:radial-gradient(#9d84a51a .8px,tr
   .social-link:nth-child(odd){border-right:0}
 }
 @media(max-width:390px){.moon-scene{transform:translateX(50%) rotate(2deg) scale(.68)}}
+
+
+/* Day / night scrapbook palette */
+.nav-actions{display:flex;align-items:center;gap:12px}
+.theme-toggle{display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px dashed #b99ab6;border-radius:18px;background:#fffaf4;color:#795f7e;font:800 11px 'Nunito',sans-serif}
+.theme-toggle span{font-size:18px;line-height:1}
+.theme-toggle small{font-size:10px}
+.social-mark{width:39px;height:39px;display:grid;place-items:center;border:1px dashed #c19ab6;border-radius:13px;background:#fffaf4;color:#a87696;font-size:19px;box-shadow:1px 2px 0 #bca7bd55}
+.social-mark svg{width:23px;height:23px;fill:currentColor}
+.social-discord{background:#e8e9fb;color:#6875c5;border-color:#9da5dc}
+.social-twitch{background:#eee7fa;color:#8964bc}
+.social-twitterx{background:#f2edf3;color:#51435f}
+.social-tiktok{background:#e5f3ef;color:#568d83}
+.social-youtube{background:#fae7e8;color:#c46c78}
+.social-instagram{background:#f9e8ee;color:#bb789c}
+.social-vgen{background:#f8e9df;color:#b98266}
+.social-carrd{background:#e9edf7;color:#7188b5}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body,html[data-theme="dark"] main{background-color:#171321;color:#eee5f1}
+html[data-theme="dark"] main{background-image:radial-gradient(#d7b9e51a .8px,transparent .8px)}
+html[data-theme="dark"] .nav{background:#1d1728ed;border-color:#594761}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .nav nav{color:#eee3f1}
+html[data-theme="dark"] .brand span{color:#c5a4d7}
+html[data-theme="dark"] .nav-live{color:#ecd9f2;border-color:#80658b}
+html[data-theme="dark"] .theme-toggle{background:#30243b;color:#f0dff2;border-color:#8e719c}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .lore h2,html[data-theme="dark"] .stream-title h2,html[data-theme="dark"] .creator h2,html[data-theme="dark"] .community h2,html[data-theme="dark"] .social-heading h2{color:#f0e5f2}
+html[data-theme="dark"] .hero-desc,html[data-theme="dark"] .lore-copy,html[data-theme="dark"] .creator>div:last-child>p:not(.kicker),html[data-theme="dark"] .community-heading>p,html[data-theme="dark"] .social-heading>p{color:#c5b5cd}
+html[data-theme="dark"] .hero-meta,html[data-theme="dark"] .hero-bottom{color:#aa96b5}
+html[data-theme="dark"] .btn-ghost{background:#2a2034;color:#eee1f1;border-color:#765d83}
+html[data-theme="dark"] .streams,html[data-theme="dark"] .community{background-color:#21192c;background-image:radial-gradient(#d7b9e51a .8px,transparent .8px)}
+html[data-theme="dark"] .creator,html[data-theme="dark"] .footer{background:#191523}
+html[data-theme="dark"] .stream-card{background:#30243a;border-color:#594763;box-shadow:3px 5px 0 #0d0a1277}
+html[data-theme="dark"] .stream-card:nth-child(2){background:#30283a}
+html[data-theme="dark"] .stream-card:nth-child(3){background:#352433}
+html[data-theme="dark"] .stream-card:nth-child(4){background:#29243a}
+html[data-theme="dark"] .stream-card h3{color:#f0e3f1}
+html[data-theme="dark"] .stream-card p{color:#c7b8cf}
+html[data-theme="dark"] .radio-bar,html[data-theme="dark"] .community-board,html[data-theme="dark"] .submit-card{background:#211a2d;border-color:#66516e}
+html[data-theme="dark"] .board-empty h3,html[data-theme="dark"] .submit-card h3{color:#f0e3f1}
+html[data-theme="dark"] .board-empty p,html[data-theme="dark"] .submit-card>p{color:#c3b3cb}
+html[data-theme="dark"] .community-post{background:#30253a;border-color:#594763}
+html[data-theme="dark"] .community-post p{color:#f0e3f1}
+html[data-theme="dark"] .field-label input,html[data-theme="dark"] .field-label textarea{background:#171321;color:#f0e5f2;border-color:#594763}
+html[data-theme="dark"] .upload-box{background:#292035;border-color:#80658b}
+html[data-theme="dark"] .type-switch{border-color:#66516e}
+html[data-theme="dark"] .type-switch button{color:#d3c1dc}
+html[data-theme="dark"] .type-switch button.selected{background:#b994c8;color:#241a2d}
+html[data-theme="dark"] .notice{background:#392943;color:#f0dff2}
+html[data-theme="dark"] .section-head,html[data-theme="dark"] .signal-strip,html[data-theme="dark"] .social-grid,html[data-theme="dark"] .social-link{border-color:#594763}
+html[data-theme="dark"] .section-head{color:#bda8c7}
+html[data-theme="dark"] .signal-strip{color:#bda8c7}
+html[data-theme="dark"] .signal-strip b{color:#eee1f1}
+html[data-theme="dark"] .social-link:hover{background:#ffffff0a}
+html[data-theme="dark"] .social-name{color:#f0e3f1}
+html[data-theme="dark"] .social-name small{color:#b7a4c1}
+html[data-theme="dark"] .social-mark{box-shadow:none}
+html[data-theme="dark"] .footer{border-color:#594763}
+html[data-theme="dark"] .footer>p{color:#c4aecb}
+@media(max-width:700px){.nav-actions{gap:7px}.theme-toggle{padding:7px 9px}.theme-toggle small{display:none}}
