@@ -1,2 +1,2 @@
 # Luneswebsite
-my website for streamer
+A little moonlit home for Lune, the catgirl streamer. Built with React and Vite.
