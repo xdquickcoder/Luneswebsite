@@ -328,10 +328,17 @@ html[data-theme="dark"] .stream-card::before { color: #d4acd9; }
   contain:layout paint;
 }
 .sky-balloon{
-  position:absolute;display:block;width:34px;height:45px;border-radius:52% 48% 48% 52%;
+  position:absolute;display:block;width:34px;height:45px;padding:0;border:0;border-radius:52% 48% 48% 52%;
+  appearance:none;-webkit-appearance:none;background-clip:padding-box;touch-action:none;cursor:grab;
   box-shadow:inset -7px -6px 10px #60405a24,0 5px 9px #60405a12;
+  transform:translate(var(--drag-x,0px),var(--drag-y,0px));
   transform-origin:50% 90%;animation:balloon-drift 6s ease-in-out infinite;
+  pointer-events:auto;user-select:none;-webkit-user-select:none;
 }
+.sky-balloon:hover{filter:brightness(1.045);z-index:25}
+.sky-balloon:focus-visible{outline:2px dashed #9b70b0;outline-offset:6px}
+.sky-balloon.is-dragging{cursor:grabbing;z-index:30;animation-play-state:paused;filter:brightness(1.06) drop-shadow(0 7px 8px #76517c35)}
+
 .sky-balloon:before{
   content:"";position:absolute;left:calc(50% - 4px);bottom:-5px;width:8px;height:8px;
   background:inherit;clip-path:polygon(0 0,100% 0,50% 100%);
