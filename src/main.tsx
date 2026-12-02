@@ -109,7 +109,7 @@ function App() {
 
     <section className="hero" id="home">
       <div className="hero-copy">
-        {birthdayToday && <aside className="birthday-celebration" aria-label="Birthday celebration"><span aria-hidden="true">🎈</span><div><strong>HAPPY BIRTHDAY, LUNE!</strong><small>the moon sent extra cake today ♡</small></div><span aria-hidden="true">🎂</span><span className="birthday-sparkle" aria-hidden="true">✦ ✧</span></aside>}
+        {birthdayToday && <aside className="birthday-celebration" aria-label="Birthday celebration"><div className="birthday-balloons" aria-hidden="true"><span className="birthday-balloon balloon-lilac"/><span className="birthday-balloon balloon-pink"/><span className="birthday-balloon balloon-peach"/></div><div className="birthday-message"><strong>HAPPY BIRTHDAY, LUNE!</strong><small>the moon sent extra cake today ♡</small></div><span className="birthday-cake" aria-hidden="true">🎂</span><span className="birthday-sparkle" aria-hidden="true">✦ ✧</span></aside>}
         <div className="eyebrow"><span>✦</span> TRANSMISSION RECEIVED · EARTH SECTOR <span>✦</span></div>
         <p className="greeting">{hello}, earthlings!</p>
         <h1>LOST IN<br/><em>MOONLIGHT.</em></h1>
