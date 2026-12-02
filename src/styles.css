@@ -322,17 +322,36 @@ html[data-theme="dark"] .big-moon span {
 html[data-theme="dark"] .stream-card::before { color: #d4acd9; }
 
 
-/* One-day birthday surprise — visibility is date-gated in Europe/Stockholm */
+/* One-day birthday surprise — illustrated balloons, date-gated in Europe/Stockholm */
 .birthday-celebration{
-  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;
-  margin:0 0 20px;padding:12px 22px;width:max-content;max-width:100%;
-  border:1px dashed #c58eae;border-radius:22px;background:#fff8f1;
-  box-shadow:3px 4px 0 #bca7bd55;color:#70536f;text-align:center;transform:rotate(-.5deg)
+  position:relative;z-index:2;display:flex;align-items:center;gap:13px;
+  margin:0 0 22px;padding:10px 17px 10px 10px;width:max-content;max-width:100%;
+  border:1px dashed #c58eae;border-radius:20px;background:#fff8f1;
+  box-shadow:3px 4px 0 #bca7bd55;color:#70536f;text-align:left;transform:rotate(-.5deg)
 }
-.birthday-celebration>span{font-size:25px;line-height:1}
-.birthday-celebration strong{display:block;font:800 13px 'Nunito',sans-serif;letter-spacing:.08em}
-.birthday-celebration small{display:block;margin-top:3px;font:600 12px 'Caveat',cursive;color:#a87595}
-.birthday-celebration .birthday-sparkle{font-size:15px;color:#bd8baa}
+.birthday-balloons{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:2px;width:78px;height:76px;flex:0 0 78px;padding-top:2px}
+.birthday-balloon{position:relative;display:block;width:25px;height:34px;border-radius:52% 52% 48% 48%;box-shadow:inset -4px -5px 7px #60405a24,0 2px 3px #60405a18}
+.birthday-balloon:before{content:"";position:absolute;left:calc(50% - 3px);bottom:-4px;width:6px;height:6px;clip-path:polygon(0 0,100% 0,50% 100%);background:inherit}
+.birthday-balloon:after{content:"";position:absolute;left:50%;top:36px;width:13px;height:29px;border-left:1px solid #9b7c98;border-radius:0 0 0 100%;transform:rotate(8deg);opacity:.8}
+.balloon-lilac{margin-top:9px;transform:rotate(-13deg);background:radial-gradient(ellipse at 30% 22%,#fff 0 5%,#e9d8f6 18%,#b997d0 75%,#9a77b7 100%)}
+.balloon-pink{z-index:1;width:29px;height:39px;transform:rotate(3deg);background:radial-gradient(ellipse at 30% 22%,#fff 0 5%,#ffe8f0 18%,#e9a9c5 74%,#c77eaa 100%)}
+.balloon-peach{margin-top:13px;transform:rotate(15deg);background:radial-gradient(ellipse at 30% 22%,#fff 0 5%,#fff0df 18%,#efc29f 74%,#d99c91 100%)}
+.birthday-message{min-width:0}
+.birthday-celebration strong{display:block;font:800 12px 'Nunito',sans-serif;letter-spacing:.07em;white-space:nowrap}
+.birthday-celebration small{display:block;margin-top:4px;font:600 14px 'Caveat',cursive;color:#a87595;white-space:nowrap}
+.birthday-cake{font-size:23px;line-height:1}
+.birthday-celebration .birthday-sparkle{font-size:14px;color:#bd8baa}
 html[data-theme="dark"] .birthday-celebration{background:#30243b;border-color:#a783b1;color:#f4e5f3;box-shadow:3px 4px 0 #09071155}
 html[data-theme="dark"] .birthday-celebration small{color:#e1b5d3}
-@media(max-width:480px){.birthday-celebration{gap:9px;padding:10px 13px}.birthday-celebration>span{font-size:21px}.birthday-celebration strong{font-size:11px}.birthday-celebration small{font-size:11px}}
+html[data-theme="dark"] .birthday-balloon:after{border-color:#d6b8d5}
+@media(max-width:480px){
+  .birthday-celebration{gap:8px;padding:8px 10px 8px 7px}
+  .birthday-balloons{width:63px;height:67px;flex-basis:63px;gap:0}
+  .birthday-balloon{width:21px;height:30px}
+  .birthday-balloon:after{top:32px;height:25px}
+  .balloon-pink{width:24px;height:35px}
+  .birthday-celebration strong{font-size:10px;letter-spacing:.04em}
+  .birthday-celebration small{font-size:12px}
+  .birthday-cake{font-size:19px}
+  .birthday-celebration .birthday-sparkle{display:none}
+}
