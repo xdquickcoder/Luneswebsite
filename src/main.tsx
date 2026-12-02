@@ -277,7 +277,7 @@ function App() {
         <div className="birthday-window-top"><span>✦ SPECIAL TRANSMISSION · 02.12.2026 ✦</span><span>EARTH TO LUNE</span></div>
         <div className="birthday-window-content">
           <div className="birthday-art-frame">
-            <div className="birthday-art-placeholder"><span>☾</span><b>LUNE'S ARTWORK</b><small>Her birthday picture is loading from the moon station…</small></div><img src="/birthday.png" alt="Lune's birthday artwork" onLoad={e=>{const placeholder=e.currentTarget.previousElementSibling as HTMLElement | null;if(placeholder)placeholder.style.display="none";}} onError={e=>{e.currentTarget.style.display="none";}} />
+            <div className="birthday-art-placeholder"><span>☾</span><b>LUNE'S ARTWORK</b><small>Her birthday picture is loading from the moon station…</small></div><img src="/Birthday.png" alt="Lune's birthday artwork" onLoad={e=>{const placeholder=e.currentTarget.previousElementSibling as HTMLElement | null;if(placeholder)placeholder.style.display="none";}} onError={e=>{e.currentTarget.style.display="none";}} />
           </div>
           <div className="birthday-copy">
             <p className="birthday-kicker">today, the whole universe celebrates you</p>
