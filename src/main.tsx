@@ -72,6 +72,8 @@ function App() {
     return response.json();
   }
 
+  useEffect(() => { if (birthdayToday) loadBirthdayWishes().then(setBirthdayWishes).catch(() => setBirthdayNotice("The guestbook is having a little nap. Try refreshing.")); }, [birthdayToday]);
+
   async function submitBirthdayWish(event: React.FormEvent) {
     event.preventDefault();
     if (!COMMUNITY_READY) { setBirthdayNotice("The guestbook needs its shared Supabase connection before wishes can be saved."); return; }
@@ -275,7 +277,7 @@ function App() {
         <div className="birthday-window-top"><span>✦ SPECIAL TRANSMISSION · 02.12.2026 ✦</span><span>EARTH TO LUNE</span></div>
         <div className="birthday-window-content">
           <div className="birthday-art-frame">
-            {(import.meta as any).env?.VITE_BIRTHDAY_ART_URL ? <img src={(import.meta as any).env.VITE_BIRTHDAY_ART_URL} alt="Lune's birthday artwork" /> : <div className="birthday-art-placeholder"><span>☾</span><b>LUNE'S ARTWORK</b><small>Add her original picture to the site's public folder as <code>lune-birthday-art.png</code>.</small></div>}
+            <div className="birthday-art-placeholder"><span>☾</span><b>LUNE'S ARTWORK</b><small>Her original picture will appear here once <code>public/lune-birthday-art.png</code> is added.</small></div><img src="/lune-birthday-art.png" alt="Lune's birthday artwork" onError={e=>{e.currentTarget.style.display="none";}} />
           </div>
           <div className="birthday-copy">
             <p className="birthday-kicker">today, the whole universe celebrates you</p>
