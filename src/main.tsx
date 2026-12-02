@@ -109,7 +109,7 @@ function App() {
 
     <section className="hero" id="home">
       <div className="hero-copy">
-        {birthdayToday && <aside className="birthday-celebration" aria-label="Birthday celebration"><div className="birthday-balloons" aria-hidden="true"><span className="birthday-balloon balloon-lilac"/><span className="birthday-balloon balloon-pink"/><span className="birthday-balloon balloon-peach"/></div><div className="birthday-message"><strong>HAPPY BIRTHDAY, LUNE!</strong><small>the moon sent extra cake today ♡</small></div><span className="birthday-cake" aria-hidden="true">🎂</span><span className="birthday-sparkle" aria-hidden="true">✦ ✧</span></aside>}
+        {birthdayToday && <div className="birthday-sky" aria-hidden="true"><span className="sky-balloon sky-balloon-1"/><span className="sky-balloon sky-balloon-2"/><span className="sky-balloon sky-balloon-3"/><span className="sky-balloon sky-balloon-4"/><span className="sky-balloon sky-balloon-5"/><span className="sky-balloon sky-balloon-6"/><span className="sky-balloon sky-balloon-7"/><span className="sky-balloon sky-balloon-8"/><span className="sky-balloon sky-balloon-9"/><span className="birthday-confetti confetti-1">✦</span><span className="birthday-confetti confetti-2">♡</span><span className="birthday-confetti confetti-3">✧</span><span className="birthday-confetti confetti-4">✦</span></div>}
         <div className="eyebrow"><span>✦</span> TRANSMISSION RECEIVED · EARTH SECTOR <span>✦</span></div>
         <p className="greeting">{hello}, earthlings!</p>
         <h1>LOST IN<br/><em>MOONLIGHT.</em></h1>
