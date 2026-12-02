@@ -43,6 +43,14 @@ function App() {
   const [notice, setNotice] = useState("");
   const [floaties, setFloaties] = useState<Array<{ id: number; x: number; y: number; face: string }>>([]);
   const [nextId, setNextId] = useState(0);
+  const [birthdayOpen, setBirthdayOpen] = useState(true);
+  const [birthdayMode, setBirthdayMode] = useState<"write" | "read">("write");
+  const [birthdayName, setBirthdayName] = useState("");
+  const [birthdayMessage, setBirthdayMessage] = useState("");
+  const [birthdayWishes, setBirthdayWishes] = useState<CommunityPost[]>([]);
+  const [birthdaySending, setBirthdaySending] = useState(false);
+  const [birthdayNotice, setBirthdayNotice] = useState("");
+
 
   useEffect(() => {
     const hour = new Date().getHours();
@@ -53,6 +61,43 @@ function App() {
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
   const birthdayToday = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()) === "2026-12-02";
+  async function loadBirthdayWishes(): Promise<CommunityPost[]> {
+    if (!COMMUNITY_READY) return [];
+    const start = "2026-12-01T23:00:00.000Z";
+    const end = "2026-12-02T23:00:00.000Z";
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/lune_submissions?select=id,kind,name,message,image_url,created_at&kind=eq.kindword&approved=eq.true&created_at=gte.${start}&created_at=lt.${end}&order=created_at.desc&limit=200`, {
+      headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}` },
+    });
+    if (!response.ok) throw new Error("The birthday guestbook couldn't load right now.");
+    return response.json();
+  }
+
+  async function submitBirthdayWish(event: React.FormEvent) {
+    event.preventDefault();
+    if (!COMMUNITY_READY) { setBirthdayNotice("The guestbook needs its shared Supabase connection before wishes can be saved."); return; }
+    if (!birthdayMessage.trim()) return;
+    setBirthdaySending(true);
+    setBirthdayNotice("");
+    try {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/lune_submissions`, {
+        method: "POST",
+        headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ kind: "kindword", name: birthdayName.trim() || "a moon friend", message: birthdayMessage.trim().slice(0, 500), image_url: null, approved: true }),
+      });
+      if (!response.ok) throw new Error("Your wish couldn't be saved. Please try again.");
+      const updated = await loadBirthdayWishes();
+      setBirthdayWishes(updated);
+      setBirthdayName("");
+      setBirthdayMessage("");
+      setBirthdayMode("read");
+      setBirthdayOpen(false);
+    } catch (error) {
+      setBirthdayNotice(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    } finally {
+      setBirthdaySending(false);
+    }
+  }
+
   function startBalloonDrag(event: React.PointerEvent<HTMLButtonElement>) {
     const balloon = event.currentTarget;
     event.preventDefault();
@@ -223,6 +268,35 @@ function App() {
     </section>
 
     <footer className="footer"><a className="brand" href="#home">LUNEKO <span>NEKO</span><i>☾</i></a><p>transmission ending… until next time, nya~</p><span className="footer-code">MADE WITH MOONLIGHT & CAT HAIR · (=^･ω･^=)</span><a className="back-top" href="#home">BACK TO ORBIT ↑</a></footer>
+    {birthdayToday && !birthdayOpen && <button className="birthday-reopen" type="button" onClick={()=>{setBirthdayMode("read");setBirthdayOpen(true);}}>♡ READ LUNE'S BIRTHDAY WISHES ({birthdayWishes.length})</button>}
+    {birthdayToday && birthdayOpen && <div className="birthday-overlay" role="dialog" aria-modal="true" aria-labelledby="birthday-title">
+      <div className="birthday-window">
+        <button className="birthday-close" type="button" aria-label="Close birthday celebration" onClick={()=>setBirthdayOpen(false)}>×</button>
+        <div className="birthday-window-top"><span>✦ SPECIAL TRANSMISSION · 02.12.2026 ✦</span><span>EARTH TO LUNE</span></div>
+        <div className="birthday-window-content">
+          <div className="birthday-art-frame">
+            {(import.meta as any).env?.VITE_BIRTHDAY_ART_URL ? <img src={(import.meta as any).env.VITE_BIRTHDAY_ART_URL} alt="Lune's birthday artwork" /> : <div className="birthday-art-placeholder"><span>☾</span><b>LUNE'S ARTWORK</b><small>Add her original picture to the site's public folder as <code>lune-birthday-art.png</code>.</small></div>}
+          </div>
+          <div className="birthday-copy">
+            <p className="birthday-kicker">today, the whole universe celebrates you</p>
+            <h2 id="birthday-title">HAPPY<br/><em>BIRTHDAY,</em><br/>LUNE! <span>♡</span></h2>
+            <p className="birthday-subtitle">A little corner of the internet, filled with love from your community.</p>
+            <div className="birthday-tabs"><button type="button" className={birthdayMode==="write"?"active":""} onClick={()=>setBirthdayMode("write")}>LEAVE A WISH</button><button type="button" className={birthdayMode==="read"?"active":""} onClick={()=>setBirthdayMode("read")}>READ WISHES ({birthdayWishes.length})</button></div>
+            {birthdayMode==="write" ? <form className="birthday-wish-form" onSubmit={submitBirthdayWish}>
+              <label>YOUR NAME <span>(or stay mysterious)</span><input value={birthdayName} onChange={e=>setBirthdayName(e.target.value)} maxLength={40} placeholder="your name / nickname"/></label>
+              <label>A LITTLE WISH FOR LUNE<textarea value={birthdayMessage} onChange={e=>setBirthdayMessage(e.target.value)} maxLength={500} rows={3} placeholder="write something lovely..." required/></label>
+              <button className="birthday-submit" type="submit" disabled={birthdaySending}>{birthdaySending?"SENDING YOUR WISH...":"SEND YOUR WISH ♡"}</button>
+              {birthdayNotice && <p className="birthday-notice" role="status">{birthdayNotice}</p>}
+              <small className="birthday-privacy">Your name and wish will be visible on the public birthday guestbook.</small>
+            </form> : <div className="birthday-wish-list">
+              {birthdayWishes.length ? birthdayWishes.map(wish=><article key={wish.id}><p>“{wish.message}”</p><small>— {wish.name || "a moon friend"}</small></article>) : <p className="birthday-empty">{COMMUNITY_READY?"The guestbook is waiting for its first wishes.":"The shared guestbook is not connected yet."}</p>}
+              <button type="button" onClick={()=>setBirthdayMode("write")}>WRITE A WISH ↗</button>
+            </div>}
+          </div>
+        </div>
+        <div className="birthday-window-footer"><span>MADE WITH MOONLIGHT & LOTS OF LOVE</span><span>✦ ☾ ✦</span></div>
+      </div>
+    </div>}
     {floaties.map(item=><span className="floaty" key={item.id} style={{left:item.x,top:item.y}}>{item.face}</span>)}
   </main>;
 }
