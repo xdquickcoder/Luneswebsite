@@ -198,7 +198,7 @@ function App() {
       <div className="hero-copy">
         {birthdayToday && <div className="birthday-sky" aria-label="Birthday balloons — drag them around the screen"><span className="birthday-confetti confetti-1" aria-hidden="true">✦</span><span className="birthday-confetti confetti-2" aria-hidden="true">♡</span><span className="birthday-confetti confetti-3" aria-hidden="true">✧</span><span className="birthday-confetti confetti-4" aria-hidden="true">✦</span>{Array.from({ length: 18 }, (_, index) => index + 1).map((number) => <button key={number} type="button" className={`sky-balloon sky-balloon-${number}`} aria-label={`Move balloon ${number}; use arrow keys to nudge`} title="Drag me!" onPointerDown={startBalloonDrag} onPointerMove={moveBalloon} onPointerUp={endBalloonDrag} onPointerCancel={endBalloonDrag} onKeyDown={nudgeBalloon}/>)}</div>}
         <div className="eyebrow"><span>✦</span> TRANSMISSION RECEIVED · EARTH SECTOR <span>✦</span></div>
-        <p className="greeting">{hello}, earthlings!</p>
+        <p className="greeting">{hello}, lunemins!</p>
         <h1>LOST IN<br/><em>MOONLIGHT.</em></h1>
         <p className="hero-desc">a lunar explorer, a slightly glitched landing, and one very silly space catgirl. you've found Lune's little corner of the universe. come hang out, nya~</p>
         <div className="hero-buttons"><a className="btn btn-bright" href="https://www.twitch.tv/lunekoneko" target="_blank" rel="noreferrer">☾ catch me on twitch <span>↗</span></a><a className="btn btn-ghost" href="#lore">explore my lore ↓</a></div>
