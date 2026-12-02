@@ -53,6 +53,46 @@ function App() {
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
   const birthdayToday = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()) === "2026-12-02";
+  function startBalloonDrag(event: React.PointerEvent<HTMLButtonElement>) {
+    const balloon = event.currentTarget;
+    event.preventDefault();
+    balloon.setPointerCapture(event.pointerId);
+    balloon.dataset.startX = String(event.clientX);
+    balloon.dataset.startY = String(event.clientY);
+    balloon.dataset.baseX = String(parseFloat(balloon.style.getPropertyValue("--drag-x")) || 0);
+    balloon.dataset.baseY = String(parseFloat(balloon.style.getPropertyValue("--drag-y")) || 0);
+    balloon.classList.add("is-dragging");
+  }
+
+  function moveBalloon(event: React.PointerEvent<HTMLButtonElement>) {
+    const balloon = event.currentTarget;
+    if (!balloon.hasPointerCapture(event.pointerId)) return;
+    const dx = event.clientX - Number(balloon.dataset.startX || 0) + Number(balloon.dataset.baseX || 0);
+    const dy = event.clientY - Number(balloon.dataset.startY || 0) + Number(balloon.dataset.baseY || 0);
+    balloon.style.setProperty("--drag-x", `${dx}px`);
+    balloon.style.setProperty("--drag-y", `${dy}px`);
+  }
+
+  function endBalloonDrag(event: React.PointerEvent<HTMLButtonElement>) {
+    const balloon = event.currentTarget;
+    if (balloon.hasPointerCapture(event.pointerId)) balloon.releasePointerCapture(event.pointerId);
+    balloon.classList.remove("is-dragging");
+  }
+
+  function nudgeBalloon(event: React.KeyboardEvent<HTMLButtonElement>) {
+    const steps: Record<string, [number, number]> = {
+      ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12],
+    };
+    const step = steps[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const balloon = event.currentTarget;
+    const x = parseFloat(balloon.style.getPropertyValue("--drag-x")) || 0;
+    const y = parseFloat(balloon.style.getPropertyValue("--drag-y")) || 0;
+    balloon.style.setProperty("--drag-x", `${x + step[0]}px`);
+    balloon.style.setProperty("--drag-y", `${y + step[1]}px`);
+  }
+
 
   function sprinkle(event: React.MouseEvent<HTMLElement>) {
     if ((event.target as HTMLElement).closest("a,button,input,textarea,select,label")) return;
@@ -109,7 +149,7 @@ function App() {
 
     <section className="hero" id="home">
       <div className="hero-copy">
-        {birthdayToday && <div className="birthday-sky" aria-hidden="true"><span className="sky-balloon sky-balloon-1"/><span className="sky-balloon sky-balloon-2"/><span className="sky-balloon sky-balloon-3"/><span className="sky-balloon sky-balloon-4"/><span className="sky-balloon sky-balloon-5"/><span className="sky-balloon sky-balloon-6"/><span className="sky-balloon sky-balloon-7"/><span className="sky-balloon sky-balloon-8"/><span className="sky-balloon sky-balloon-9"/><span className="birthday-confetti confetti-1">✦</span><span className="birthday-confetti confetti-2">♡</span><span className="birthday-confetti confetti-3">✧</span><span className="birthday-confetti confetti-4">✦</span></div>}
+        {birthdayToday && <div className="birthday-sky" aria-label="Birthday balloons — drag them around the screen"><span className="birthday-confetti confetti-1" aria-hidden="true">✦</span><span className="birthday-confetti confetti-2" aria-hidden="true">♡</span><span className="birthday-confetti confetti-3" aria-hidden="true">✧</span><span className="birthday-confetti confetti-4" aria-hidden="true">✦</span>{Array.from({ length: 9 }, (_, index) => index + 1).map((number) => <button key={number} type="button" className={`sky-balloon sky-balloon-${number}`} aria-label={`Move balloon ${number}; use arrow keys to nudge`} title="Drag me!" onPointerDown={startBalloonDrag} onPointerMove={moveBalloon} onPointerUp={endBalloonDrag} onPointerCancel={endBalloonDrag} onKeyDown={nudgeBalloon}/>)}</div>}
         <div className="eyebrow"><span>✦</span> TRANSMISSION RECEIVED · EARTH SECTOR <span>✦</span></div>
         <p className="greeting">{hello}, earthlings!</p>
         <h1>LOST IN<br/><em>MOONLIGHT.</em></h1>
