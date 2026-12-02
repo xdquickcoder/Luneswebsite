@@ -320,3 +320,19 @@ html[data-theme="dark"] .big-moon span {
 .stream-card:nth-child(3)::before { transform: rotate(-8deg); color: #c18ba7; }
 .stream-card:nth-child(4)::before { transform: rotate(17deg); color: #9b8bb8; }
 html[data-theme="dark"] .stream-card::before { color: #d4acd9; }
+
+
+/* One-day birthday surprise — visibility is date-gated in Europe/Stockholm */
+.birthday-celebration{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:18px auto 0;padding:12px 22px;width:fit-content;max-width:calc(100% - 32px);
+  border:1px dashed #c58eae;border-radius:22px;background:#fff8f1;
+  box-shadow:3px 4px 0 #bca7bd55;color:#70536f;text-align:center;transform:rotate(-.5deg)
+}
+.birthday-celebration>span{font-size:25px;line-height:1}
+.birthday-celebration strong{display:block;font:800 13px 'Nunito',sans-serif;letter-spacing:.08em}
+.birthday-celebration small{display:block;margin-top:3px;font:600 12px 'Caveat',cursive;color:#a87595}
+.birthday-celebration .birthday-sparkle{font-size:15px;color:#bd8baa}
+html[data-theme="dark"] .birthday-celebration{background:#30243b;border-color:#a783b1;color:#f4e5f3;box-shadow:3px 4px 0 #09071155}
+html[data-theme="dark"] .birthday-celebration small{color:#e1b5d3}
+@media(max-width:480px){.birthday-celebration{gap:9px;padding:10px 13px}.birthday-celebration>span{font-size:21px}.birthday-celebration strong{font-size:11px}.birthday-celebration small{font-size:11px}}
