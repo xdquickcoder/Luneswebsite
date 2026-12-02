@@ -52,6 +52,8 @@ function App() {
 
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
+  const birthdayToday = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()) === "2026-12-02";
+
   function sprinkle(event: React.MouseEvent<HTMLElement>) {
     if ((event.target as HTMLElement).closest("a,button,input,textarea,select,label")) return;
     const id = nextId;
@@ -104,6 +106,8 @@ function App() {
       <nav><a href="#lore">the lore</a><a href="#streams">stream vibes</a><a href="#community">community</a><a href="#frequencies">find me</a></nav>
       <div className="nav-actions"><button className="theme-toggle" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`} title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}><span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span><small>{theme === "light" ? "night mode" : "day mode"}</small></button><a className="nav-live" href="https://www.twitch.tv/lunekoneko" target="_blank" rel="noreferrer"><b /> visit twitch ↗</a></div>
     </header>
+
+    {birthdayToday && <aside className="birthday-celebration" aria-label="Birthday celebration"><span aria-hidden="true">🎈</span><div><strong>HAPPY BIRTHDAY, LUNE!</strong><small>the moon sent extra cake today ♡</small></div><span aria-hidden="true">🎂</span><span className="birthday-sparkle" aria-hidden="true">✦ ✧</span></aside>}
 
     <section className="hero" id="home">
       <div className="hero-copy">
