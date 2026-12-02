@@ -9,7 +9,19 @@
     <title>Lune's little corner ☾</title>
   </head>
   <body>
+    <aside id="lune-birthday" class="birthday-celebration" aria-label="Birthday celebration" hidden>
+      <span class="birthday-cake" aria-hidden="true">🎂</span>
+      <div class="birthday-copy">
+        <span class="birthday-kicker">✦ SPECIAL EARTH-DAY TRANSMISSION ✦</span>
+        <strong>HAPPY BIRTHDAY, LUNE!</strong>
+        <small>Wishing you a whole universe of good things, nya~ ♡</small>
+      </div>
+      <span class="birthday-balloon" aria-hidden="true">🎈</span>
+      <span class="birthday-balloon birthday-balloon-two" aria-hidden="true">🎈</span>
+      <button class="birthday-dismiss" type="button" data-birthday-dismiss aria-label="Dismiss birthday celebration">×</button>
+    </aside>
     <div id="root"></div>
+    <script type="module" src="/src/birthday.ts"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

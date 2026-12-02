@@ -1,0 +1,101 @@
+.birthday-celebration[hidden] { display: none; }
+
+.birthday-celebration {
+  position: fixed;
+  z-index: 100;
+  top: 94px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: min(590px, calc(100vw - 28px));
+  padding: 14px 46px 14px 18px;
+  transform: translateX(-50%);
+  color: #604b68;
+  background: linear-gradient(115deg, #fffaf3 0%, #f8eaf1 52%, #eee8f8 100%);
+  border: 1px dashed #bd91ac;
+  border-radius: 17px 22px 16px 20px;
+  box-shadow: 4px 6px 0 #a88ca755, 0 12px 35px #49344b22;
+  font-family: 'Nunito', 'DM Sans', sans-serif;
+  animation: birthday-arrive .65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.birthday-cake {
+  flex: 0 0 auto;
+  font-size: 39px;
+  line-height: 1;
+  filter: drop-shadow(2px 3px 0 #c9a4bb66);
+  animation: birthday-cake-bob 2.8s ease-in-out infinite;
+}
+
+.birthday-copy { display: grid; gap: 3px; min-width: 0; }
+.birthday-kicker {
+  color: #a47798;
+  font: 800 9px 'DM Mono', monospace;
+  letter-spacing: .13em;
+}
+.birthday-copy strong {
+  color: #634c6d;
+  font: 800 clamp(15px, 3.2vw, 21px) 'Space Grotesk', sans-serif;
+  letter-spacing: .015em;
+  line-height: 1.15;
+}
+.birthday-copy small {
+  color: #8d748f;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.birthday-balloon {
+  position: absolute;
+  top: -19px;
+  right: 49px;
+  font-size: 25px;
+  transform: rotate(12deg);
+  animation: birthday-balloon-float 3s ease-in-out infinite;
+}
+.birthday-balloon-two {
+  top: auto;
+  right: 17px;
+  bottom: -16px;
+  font-size: 21px;
+  animation-delay: -1.2s;
+}
+.birthday-dismiss {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px dashed #c5a5bd;
+  border-radius: 50%;
+  color: #806681;
+  background: #fffaf4b8;
+  font-size: 17px;
+  line-height: 1;
+}
+.birthday-dismiss:hover { background: #f0dce9; }
+
+@keyframes birthday-arrive {
+  from { opacity: 0; translate: 0 -12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes birthday-cake-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-4px) rotate(3deg); }
+}
+@keyframes birthday-balloon-float {
+  0%, 100% { translate: 0 0; rotate: 8deg; }
+  50% { translate: 0 -6px; rotate: -5deg; }
+}
+
+@media (max-width: 520px) {
+  .birthday-celebration { top: 86px; gap: 10px; padding: 12px 39px 12px 13px; }
+  .birthday-cake { font-size: 32px; }
+  .birthday-copy small { font-size: 10px; }
+  .birthday-balloon { right: 37px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .birthday-celebration, .birthday-cake, .birthday-balloon { animation: none; }
+}
