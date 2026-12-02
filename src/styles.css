@@ -325,7 +325,7 @@ html[data-theme="dark"] .stream-card::before { color: #d4acd9; }
 /* One-day birthday surprise — visibility is date-gated in Europe/Stockholm */
 .birthday-celebration{
   position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;
-  margin:18px auto 0;padding:12px 22px;width:fit-content;max-width:calc(100% - 32px);
+  margin:0 0 20px;padding:12px 22px;width:max-content;max-width:100%;
   border:1px dashed #c58eae;border-radius:22px;background:#fff8f1;
   box-shadow:3px 4px 0 #bca7bd55;color:#70536f;text-align:center;transform:rotate(-.5deg)
 }
