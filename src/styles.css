@@ -371,3 +371,105 @@ html[data-theme="dark"] .sky-balloon:after{border-color:#d6b8d5}
 @media(prefers-reduced-motion:reduce){
   .sky-balloon,.birthday-confetti{animation:none}
 }
+
+
+/* Full-screen birthday transmission and guestbook */
+.birthday-overlay{
+  position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;
+  overflow:auto;background:radial-gradient(ellipse at 18% 12%,#f9dbe9 0,transparent 35%),radial-gradient(ellipse at 88% 84%,#d9c3ed 0,transparent 38%),rgba(39,25,48,.84);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
+}
+.birthday-window{
+  position:relative;width:min(1240px,100%);max-height:calc(100dvh - 36px);overflow:auto;
+  border:1px solid #fff9;border-radius:26px;background:linear-gradient(135deg,#fffafc 0%,#f8eff9 52%,#fff5ee 100%);
+  box-shadow:0 24px 90px #130d1c88,0 0 0 7px #f4dce966;color:#604b67
+}
+.birthday-close{
+  position:absolute;right:17px;top:15px;z-index:5;width:42px;height:42px;border:1px solid #d5b6d2;
+  border-radius:50%;background:#fff9;color:#765a79;font-size:30px;line-height:1;cursor:pointer;
+  box-shadow:0 3px 12px #50304b18
+}
+.birthday-window-top,.birthday-window-footer{
+  display:flex;justify-content:space-between;gap:12px;padding:17px 26px;border-bottom:1px dashed #d9b8d2;
+  font:500 10px 'DM Mono',monospace;letter-spacing:.13em;color:#a27c9f
+}
+.birthday-window-top span:last-child{padding-right:48px}
+.birthday-window-content{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(22px,4vw,58px);align-items:center;padding:clamp(22px,4vw,54px)}
+.birthday-art-frame{
+  position:relative;min-height:440px;max-height:680px;aspect-ratio:4/5;overflow:hidden;
+  border:1px solid #d6b3d5;border-radius:20px;background:radial-gradient(circle at 50% 30%,#f9e9fa,#ddc6ec 70%,#c6a9d8);
+  box-shadow:10px 12px 0 #c5a5cc55,0 18px 38px #6d4d7625
+}
+.birthday-art-frame:after{content:"";position:absolute;inset:12px;border:1px dashed #fff9;border-radius:13px;pointer-events:none}
+.birthday-art-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1}
+.birthday-art-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px;color:#886c98}
+.birthday-art-placeholder>span{font-size:76px;color:#a27db9}
+.birthday-art-placeholder b{font:800 13px 'DM Mono',monospace;letter-spacing:.16em}
+.birthday-art-placeholder small{max-width:250px;font:13px/1.6 'DM Sans',sans-serif}
+.birthday-art-placeholder code{font-size:11px;background:#fff8;padding:2px 5px;border-radius:4px}
+.birthday-copy{min-width:0;padding:12px 0}
+.birthday-kicker{margin:0 0 14px;color:#b2769c;font:italic 24px 'Caveat',cursive}
+.birthday-copy h2{margin:0;color:#59435f;font:900 clamp(54px,7vw,100px)/.82 Georgia,serif;letter-spacing:-.065em}
+.birthday-copy h2 em{color:#b17fb6;font-style:normal}
+.birthday-copy h2 span{color:#d47da7;font-size:.55em;vertical-align:top}
+.birthday-subtitle{max-width:390px;margin:20px 0 23px;color:#816d85;font:14px/1.7 'DM Sans',sans-serif}
+.birthday-tabs{display:flex;gap:8px;margin:0 0 16px;border-bottom:1px solid #e3cce0}
+.birthday-tabs button{padding:10px 13px;border:0;border-bottom:2px solid transparent;background:transparent;color:#9a7b9b;font:700 10px 'DM Mono',monospace;letter-spacing:.08em;cursor:pointer}
+.birthday-tabs button.active{border-color:#c27ca8;color:#694b70}
+.birthday-wish-form{display:grid;gap:12px}
+.birthday-wish-form label{display:grid;gap:6px;color:#765c7a;font:700 10px 'DM Mono',monospace;letter-spacing:.08em}
+.birthday-wish-form label span{color:#a990a9;font-weight:400;letter-spacing:0}
+.birthday-wish-form input,.birthday-wish-form textarea{
+  width:100%;box-sizing:border-box;border:1px solid #dfc7dd;border-radius:10px;background:#fff9f9;padding:12px 13px;
+  color:#604b67;font:14px 'DM Sans',sans-serif;outline:none
+}
+.birthday-wish-form input:focus,.birthday-wish-form textarea:focus{border-color:#b77eae;box-shadow:0 0 0 3px #dcb9dc55}
+.birthday-wish-form textarea{resize:vertical;min-height:82px}
+.birthday-submit{
+  justify-self:start;border:1px solid #bd87b1;border-radius:999px;background:linear-gradient(110deg,#eac4d9,#d8c2ed);
+  padding:13px 22px;color:#644b6a;font:800 11px 'DM Mono',monospace;letter-spacing:.08em;cursor:pointer;
+  box-shadow:3px 4px 0 #b89ab955
+}
+.birthday-submit:disabled{opacity:.6;cursor:wait}
+.birthday-privacy{color:#a18aa0;font:11px/1.5 'DM Sans',sans-serif}
+.birthday-notice{margin:0;color:#a64e77;font:12px 'DM Sans',sans-serif}
+.birthday-wish-list{display:grid;gap:10px;max-height:300px;overflow:auto;padding-right:5px}
+.birthday-wish-list article{padding:13px 15px;border:1px solid #e4cde1;border-radius:12px;background:#fff9;box-shadow:2px 3px 0 #d9c1d955}
+.birthday-wish-list article p{margin:0 0 7px;color:#654f6b;font:16px/1.5 'Caveat',cursive}
+.birthday-wish-list article small{color:#a2749a;font:700 10px 'DM Mono',monospace}
+.birthday-wish-list>button{justify-self:start;border:0;background:transparent;color:#9c6897;font:700 10px 'DM Mono',monospace;cursor:pointer;padding:9px 0}
+.birthday-empty{color:#9a819b;font:14px 'DM Sans',sans-serif}
+.birthday-window-footer{border-top:1px dashed #d9b8d2;border-bottom:0}
+.birthday-reopen{
+  position:fixed;right:18px;bottom:18px;z-index:85;border:1px solid #c994b8;border-radius:999px;
+  background:#fff0f8eF;color:#795675;padding:12px 17px;font:700 10px 'DM Mono',monospace;letter-spacing:.06em;
+  box-shadow:0 5px 18px #3a1c3c25;cursor:pointer
+}
+/* Extra cherry-red, rose and pearl balloons in mixed scales */
+.sky-balloon-10{left:16%;top:24%;width:42px;height:56px;background:radial-gradient(ellipse at 28% 18%,#fff 0 5%,#ffb8c5 16%,#ed536f 70%,#b72e58 100%);animation-delay:-2.2s}
+.sky-balloon-11{left:28%;bottom:16%;width:19px;height:27px;background:radial-gradient(ellipse at 28% 18%,#fff 0 5%,#ffe4ec 18%,#e995b7 74%,#b96591 100%);animation-delay:-.8s}
+.sky-balloon-12{right:29%;top:56%;width:47px;height:62px;background:radial-gradient(ellipse at 28% 18%,#fff 0 5%,#ffb4c0 16%,#df3f61 70%,#a8274c 100%);animation-delay:-3.8s}
+.sky-balloon-13{right:14%;top:9%;width:20px;height:28px;background:radial-gradient(ellipse at 28% 18%,#fff 0 5%,#fff0df 18%,#eec39d 74%,#bd8b81 100%);animation-delay:-1.3s}
+.sky-balloon-14{left:43%;top:78%;width:38px;height:51px;background:radial-gradient(ellipse at 28% 18%,#fff 0 5%,#ffc3d1 16%,#e65b79 70%,#b52f59 100%);animation-delay:-4.2s}
+.sky-balloon-15{right:3%;top:48%;width:23px;height:32px;background:radial-gradient(ellipse at 28% 18%,#fff 0 5%,#f9dff0 18%,#c18dc5 74%,#875b9c 100%);animation-delay:-2.8s}
+.sky-balloon-16{left:5%;top:82%;width:46px;height:61px;background:radial-gradient(ellipse at 28% 18%,#fff 0 5%,#ffb8c5 16%,#e74d6d 70%,#a92850 100%);animation-delay:-3.2s}
+.sky-balloon-17{right:42%;top:3%;width:17px;height:24px;background:radial-gradient(ellipse at 28% 18%,#fff 0 5%,#f9dff0 18%,#c18dc5 74%,#875b9c 100%);animation-delay:-1.9s}
+.sky-balloon-18{right:2%;bottom:10%;width:39px;height:53px;background:radial-gradient(ellipse at 28% 18%,#fff 0 5%,#ffb8c5 16%,#e34d68 70%,#a8274c 100%);animation-delay:-.4s}
+@media(max-width:800px){
+  .birthday-overlay{padding:8px}
+  .birthday-window{max-height:calc(100dvh - 16px);border-radius:18px}
+  .birthday-window-content{grid-template-columns:1fr;gap:20px;padding:18px}
+  .birthday-art-frame{min-height:0;width:min(100%,360px);margin:0 auto;aspect-ratio:4/3}
+  .birthday-copy{padding:0 2px}
+  .birthday-copy h2{font-size:clamp(50px,14vw,76px)}
+  .birthday-kicker{font-size:21px}
+  .birthday-window-top,.birthday-window-footer{padding:13px 16px;font-size:8px}
+  .birthday-window-top span:last-child{padding-right:42px}
+  .birthday-close{right:10px;top:9px;width:36px;height:36px}
+  .birthday-reopen{right:10px;bottom:10px}
+}
+@media(max-width:480px){
+  .birthday-art-frame{width:100%;aspect-ratio:5/4}
+  .birthday-window-content{padding:14px}
+  .birthday-tabs button{padding:9px 8px;font-size:9px}
+}
