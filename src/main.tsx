@@ -107,10 +107,9 @@ function App() {
       <div className="nav-actions"><button className="theme-toggle" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`} title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}><span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span><small>{theme === "light" ? "night mode" : "day mode"}</small></button><a className="nav-live" href="https://www.twitch.tv/lunekoneko" target="_blank" rel="noreferrer"><b /> visit twitch ↗</a></div>
     </header>
 
-    {birthdayToday && <aside className="birthday-celebration" aria-label="Birthday celebration"><span aria-hidden="true">🎈</span><div><strong>HAPPY BIRTHDAY, LUNE!</strong><small>the moon sent extra cake today ♡</small></div><span aria-hidden="true">🎂</span><span className="birthday-sparkle" aria-hidden="true">✦ ✧</span></aside>}
-
     <section className="hero" id="home">
       <div className="hero-copy">
+        {birthdayToday && <div className="birthday-sky" aria-hidden="true"><span className="sky-balloon sky-balloon-1"/><span className="sky-balloon sky-balloon-2"/><span className="sky-balloon sky-balloon-3"/><span className="sky-balloon sky-balloon-4"/><span className="sky-balloon sky-balloon-5"/><span className="sky-balloon sky-balloon-6"/><span className="sky-balloon sky-balloon-7"/><span className="sky-balloon sky-balloon-8"/><span className="sky-balloon sky-balloon-9"/><span className="birthday-confetti confetti-1">✦</span><span className="birthday-confetti confetti-2">♡</span><span className="birthday-confetti confetti-3">✧</span><span className="birthday-confetti confetti-4">✦</span></div>}
         <div className="eyebrow"><span>✦</span> TRANSMISSION RECEIVED · EARTH SECTOR <span>✦</span></div>
         <p className="greeting">{hello}, earthlings!</p>
         <h1>LOST IN<br/><em>MOONLIGHT.</em></h1>
