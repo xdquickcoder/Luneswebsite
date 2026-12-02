@@ -322,36 +322,45 @@ html[data-theme="dark"] .big-moon span {
 html[data-theme="dark"] .stream-card::before { color: #d4acd9; }
 
 
-/* One-day birthday surprise — illustrated balloons, date-gated in Europe/Stockholm */
-.birthday-celebration{
-  position:relative;z-index:2;display:flex;align-items:center;gap:13px;
-  margin:0 0 22px;padding:10px 17px 10px 10px;width:max-content;max-width:100%;
-  border:1px dashed #c58eae;border-radius:20px;background:#fff8f1;
-  box-shadow:3px 4px 0 #bca7bd55;color:#70536f;text-align:left;transform:rotate(-.5deg)
+/* Birthday sky: floating balloons stay fixed to the viewport and never add page width/height */
+.birthday-sky{
+  position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;
+  contain:layout paint;
 }
-.birthday-balloons{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:2px;width:78px;height:76px;flex:0 0 78px;padding-top:2px}
-.birthday-balloon{position:relative;display:block;width:25px;height:34px;border-radius:52% 52% 48% 48%;box-shadow:inset -4px -5px 7px #60405a24,0 2px 3px #60405a18}
-.birthday-balloon:before{content:"";position:absolute;left:calc(50% - 3px);bottom:-4px;width:6px;height:6px;clip-path:polygon(0 0,100% 0,50% 100%);background:inherit}
-.birthday-balloon:after{content:"";position:absolute;left:50%;top:36px;width:13px;height:29px;border-left:1px solid #9b7c98;border-radius:0 0 0 100%;transform:rotate(8deg);opacity:.8}
-.balloon-lilac{margin-top:9px;transform:rotate(-13deg);background:radial-gradient(ellipse at 30% 22%,#fff 0 5%,#e9d8f6 18%,#b997d0 75%,#9a77b7 100%)}
-.balloon-pink{z-index:1;width:29px;height:39px;transform:rotate(3deg);background:radial-gradient(ellipse at 30% 22%,#fff 0 5%,#ffe8f0 18%,#e9a9c5 74%,#c77eaa 100%)}
-.balloon-peach{margin-top:13px;transform:rotate(15deg);background:radial-gradient(ellipse at 30% 22%,#fff 0 5%,#fff0df 18%,#efc29f 74%,#d99c91 100%)}
-.birthday-message{min-width:0}
-.birthday-celebration strong{display:block;font:800 12px 'Nunito',sans-serif;letter-spacing:.07em;white-space:nowrap}
-.birthday-celebration small{display:block;margin-top:4px;font:600 14px 'Caveat',cursive;color:#a87595;white-space:nowrap}
-.birthday-cake{font-size:23px;line-height:1}
-.birthday-celebration .birthday-sparkle{font-size:14px;color:#bd8baa}
-html[data-theme="dark"] .birthday-celebration{background:#30243b;border-color:#a783b1;color:#f4e5f3;box-shadow:3px 4px 0 #09071155}
-html[data-theme="dark"] .birthday-celebration small{color:#e1b5d3}
-html[data-theme="dark"] .birthday-balloon:after{border-color:#d6b8d5}
-@media(max-width:480px){
-  .birthday-celebration{gap:8px;padding:8px 10px 8px 7px}
-  .birthday-balloons{width:63px;height:67px;flex-basis:63px;gap:0}
-  .birthday-balloon{width:21px;height:30px}
-  .birthday-balloon:after{top:32px;height:25px}
-  .balloon-pink{width:24px;height:35px}
-  .birthday-celebration strong{font-size:10px;letter-spacing:.04em}
-  .birthday-celebration small{font-size:12px}
-  .birthday-cake{font-size:19px}
-  .birthday-celebration .birthday-sparkle{display:none}
+.sky-balloon{
+  position:absolute;display:block;width:34px;height:45px;border-radius:52% 48% 48% 52%;
+  box-shadow:inset -7px -6px 10px #60405a24,0 5px 9px #60405a12;
+  transform-origin:50% 90%;animation:balloon-drift 6s ease-in-out infinite;
+}
+.sky-balloon:before{
+  content:"";position:absolute;left:calc(50% - 4px);bottom:-5px;width:8px;height:8px;
+  background:inherit;clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.sky-balloon:after{
+  content:"";position:absolute;left:50%;top:calc(100% + 3px);width:20px;height:64px;
+  border-left:1px solid #987b9a;border-radius:0 0 0 100%;transform:rotate(7deg);
+}
+.sky-balloon-1{left:3.5%;top:17%;background:radial-gradient(ellipse at 30% 20%,#fff 0 5%,#fbe4ef 17%,#e6a9c8 72%,#c77eaa 100%);animation-delay:-1s}
+.sky-balloon-2{left:10%;top:67%;width:27px;height:37px;background:radial-gradient(ellipse at 30% 20%,#fff 0 5%,#eee1fa 18%,#b99bd3 75%,#9272b1 100%);animation-delay:-3s}
+.sky-balloon-3{left:22%;top:8%;width:25px;height:35px;background:radial-gradient(ellipse at 30% 20%,#fff 0 5%,#fff0df 18%,#edc09f 75%,#d99c91 100%);animation-delay:-2s}
+.sky-balloon-4{right:22%;top:12%;width:30px;height:41px;background:radial-gradient(ellipse at 30% 20%,#fff 0 5%,#eee1fa 18%,#b99bd3 75%,#9272b1 100%);animation-delay:-4s}
+.sky-balloon-5{right:5%;top:27%;background:radial-gradient(ellipse at 30% 20%,#fff 0 5%,#fbe4ef 17%,#e6a9c8 72%,#c77eaa 100%);animation-delay:-2.5s}
+.sky-balloon-6{right:9%;top:70%;width:28px;height:38px;background:radial-gradient(ellipse at 30% 20%,#fff 0 5%,#fff0df 18%,#edc09f 75%,#d99c91 100%);animation-delay:-.5s}
+.sky-balloon-7{left:36%;bottom:8%;width:26px;height:36px;background:radial-gradient(ellipse at 30% 20%,#fff 0 5%,#fbe4ef 17%,#e6a9c8 72%,#c77eaa 100%);animation-delay:-3.5s}
+.sky-balloon-8{right:36%;bottom:13%;width:24px;height:33px;background:radial-gradient(ellipse at 30% 20%,#fff 0 5%,#eee1fa 18%,#b99bd3 75%,#9272b1 100%);animation-delay:-1.7s}
+.sky-balloon-9{left:1%;top:43%;width:22px;height:31px;background:radial-gradient(ellipse at 30% 20%,#fff 0 5%,#fff0df 18%,#edc09f 75%,#d99c91 100%);animation-delay:-4.5s}
+.birthday-confetti{position:absolute;color:#c58bb9;font:22px 'Caveat',cursive;opacity:.8;animation:confetti-drift 7s ease-in-out infinite}
+.confetti-1{left:15%;top:35%}.confetti-2{right:15%;top:48%;font-size:19px;animation-delay:-2s}
+.confetti-3{left:47%;top:5%;font-size:25px;animation-delay:-4s}.confetti-4{right:29%;bottom:7%;font-size:18px;animation-delay:-1s}
+@keyframes balloon-drift{0%,100%{translate:0 0;rotate:-5deg}50%{translate:7px -13px;rotate:5deg}}
+@keyframes confetti-drift{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -10px;rotate:12deg}}
+html[data-theme="dark"] .sky-balloon:after{border-color:#d6b8d5}
+@media(max-width:700px){
+  .sky-balloon{width:25px;height:35px}
+  .sky-balloon:after{height:45px}
+  .sky-balloon-3,.sky-balloon-7,.sky-balloon-8{display:none}
+  .birthday-confetti{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sky-balloon,.birthday-confetti{animation:none}
 }
